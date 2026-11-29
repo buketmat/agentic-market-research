@@ -355,6 +355,11 @@ def main():
                 retier(v)
     retier(d.get("analysis"))
 
+    for h in (company.get("traction") or {}).get("revenue_history") or []:  # agents sometimes leave "2026-08," style dates
+        if isinstance(h, dict) and h.get("date"):
+            m = re.search(r"\d{4}(-\d{1,2})?", str(h["date"]))
+            if m:
+                h["date"] = m.group(0)
     # funding rounds oldest first (the templates read the last one as the latest round)
     def rdate(r):
         v = r.get("date")

@@ -399,7 +399,7 @@ h2,h3{letter-spacing:-.012em}
 .stat .v,.view .stat .v,.num{font-family:var(--f-display);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .view .sumcard.verdict li{font-weight:450}
 sup.r{font-family:var(--f-body);font-weight:500}
-/* ---------- looks (META.look or ?look=): midnight-gold (default), champagne, navy, editorial, charcoal, violet, gold-navy, gold-black, gold-burgundy ---------- */
+/* ---------- looks (META.look or ?look=): band (default, matches the brief), midnight-gold, champagne, navy, editorial, charcoal, violet, gold-navy, gold-black, gold-burgundy ---------- */
 :root{--hdr-bg:linear-gradient(135deg,#0f1a36 0%,#1a2d5c 60%,#22397a 100%);--hdr-fg:#fff;--hdr-muted:rgba(255,255,255,.66);--hdr-link:#c8d6ff;--hdr-eyebrow:#e6c46e;
   --hdr-chip:rgba(255,255,255,.08);--hdr-line:rgba(255,255,255,.2);--hdr-btn-bg:#fff;--hdr-btn-fg:#14234a;--hdr-rule:3px solid #c9a24a}
 html[data-look="editorial"]{--target:#1c1a17;--bg:#f7f3ec;--surface:#fffdf9;--sunk:#efe9de;--fg:#1c1a17;--muted:#6a645a;--line:#e2dacb;
@@ -467,6 +467,144 @@ html[data-look="mono-luxe"] header.top .st-accent{background:#fff;color:#9a7a2c;
   html[data-look="midnight-gold"]:not([data-theme="light"]){--bg:#0e0d0b;--surface:#181611;--sunk:#12110d;--line:#2d2a21;--fg:#efe9dc;--muted:#a39c8c;--map-land:#2a271f;--map-market:#8a6f2e;--accent:#e2c16f;--accent-soft:#352b12;--gold:#e2c16f;--gold-soft:#352b12;--target:#f3e3b5}
   html[data-look="platinum"]:not([data-theme="light"]){--accent:#9cc2e6;--accent-soft:#1b2a3a;--gold:#9cc2e6;--gold-soft:#1b2a3a;--hdr-bg:linear-gradient(135deg,#1c222b,#2a323d);--hdr-fg:#e8edf3;--hdr-muted:rgba(232,237,243,.62);--hdr-link:#9cc2e6;--hdr-eyebrow:#9cc2e6;--hdr-chip:rgba(255,255,255,.06);--hdr-line:rgba(255,255,255,.16);--hdr-btn-bg:#e8edf3;--hdr-btn-fg:#1c222b}
   html[data-look="mono-luxe"]:not([data-theme="light"]){--accent:#e7e7e7;--accent-soft:#2a2620;--accent-fg:#0e0e0e;--gold:#d6b86a;--gold-soft:#2a2418;--target:#d6b86a;--hdr-bg:#0e0e0e;--hdr-fg:#f2f2f2;--hdr-muted:#9a9a9a;--hdr-link:#f2f2f2;--hdr-chip:#141414;--hdr-line:#2c2c2c;--hdr-btn-bg:#f2f2f2;--hdr-btn-fg:#0e0e0e}}
+
+/* ---------- band: the approved Company Research brief look (skills/brief/DESIGN.md), default ---------- */
+html[data-look="band"]{--bg:#f6f5f1;--surface:#ffffff;--sunk:#f2f2f2;--fg:#1b1b19;--muted:#6d6a63;--line:#e7e4dc;
+  --accent:#2f5d50;--accent-soft:#e4efea;--accent-fg:#fff;--gold:#2f5d50;--gold-soft:#f2f2f2;--map-land:#e6e4de;--map-market:#9cc5b6;--ind:#5b5f97;--ind-soft:#e8e9f4;--target:#1b1b19;
+  --f-display:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;--f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  --hdr-bg:transparent;--hdr-fg:#1b1b19;--hdr-muted:#6d6a63;--hdr-link:#2f5d50;--hdr-eyebrow:#6d6a63;--hdr-chip:transparent;--hdr-line:#e7e4dc;--hdr-btn-bg:transparent;--hdr-btn-fg:#2f5d50;--hdr-rule:0}
+@media (prefers-color-scheme:dark){html[data-look="band"]:not([data-theme="light"]){--bg:#121211;--surface:#1c1b19;--sunk:#262626;--fg:#ecebe6;--muted:#a29e95;--line:#302e2a;
+  --accent:#86c4ad;--accent-soft:#1f2e29;--gold:#86c4ad;--gold-soft:#262626;--target:#ecebe6;--map-land:#2a2926;--map-market:#3f6b5d;
+  --hdr-fg:#ecebe6;--hdr-muted:#a29e95;--hdr-link:#86c4ad;--hdr-eyebrow:#a29e95;--hdr-line:#302e2a;--hdr-btn-fg:#86c4ad}}
+html[data-look="band"] body{font:15px/1.55 var(--f-body)}
+/* white report sheet on the warm page */
+html[data-look="band"] header.top{background:transparent;border:0}
+html[data-look="band"] header.top .wrap{background:var(--surface);margin-top:40px;padding:36px 40px 20px;gap:10px}
+html[data-look="band"] nav.tabs{background:var(--bg);border:0}
+html[data-look="band"] nav.tabs .wrap{background:var(--surface);padding:0 28px;border-bottom:1px solid var(--line)}
+html[data-look="band"] main .wrap{background:var(--surface);padding:30px 40px 64px;margin-bottom:40px}
+html[data-look="band"] .otp{background:var(--surface);margin:-30px 0 22px;padding:12px 0 10px}
+/* header: logo, name, muted one-liner, dotted link line; actions as green text links */
+html[data-look="band"] header.top .eyebrow{font-size:10.5px;letter-spacing:.1em}
+html[data-look="band"] header.top h1{font-size:32px;font-weight:700;letter-spacing:-.02em;font-family:var(--f-display)}
+html[data-look="band"] .logo{border-radius:8px;box-shadow:0 0 0 1px var(--line)!important}
+html[data-look="band"] header.top .oneliner{color:var(--muted);font-size:16px}
+html[data-look="band"] header.top .chips{display:none}
+html[data-look="band"] header.top .btn,html[data-look="band"] header.top .btn.ghost{background:none!important;border:0!important;color:var(--accent)!important;padding:4px 0 4px 14px;font-size:13px;font-weight:500}
+html[data-look="band"] header.top .btn:hover{text-decoration:underline}
+html[data-look="band"] header.top .sbtn{color:var(--accent)!important;font-weight:500;font-size:13px}
+html[data-look="band"] header.top .sbtn svg{display:none}
+html[data-look="band"] header.top .share .k{display:none}
+html[data-look="band"] .hdr-actions{gap:2px}
+/* section titles: capitals, letter-spaced, dark ink, no marker */
+html[data-look="band"] .view > .block > h2,html[data-look="band"] .grp h2,html[data-look="band"] .view .sumcard h3,html[data-look="band"] .view .card h3,html[data-look="band"] .answers ~ * h2{font:700 15px/1.3 var(--f-body)!important;text-transform:uppercase;letter-spacing:.09em;color:var(--fg)!important}
+html[data-look="band"] .grp{border-top:0;padding-top:6px;margin-top:32px}
+html[data-look="band"] .view .card,html[data-look="band"] .view .sumcard{border-top:0!important;padding-top:6px!important}
+html[data-look="band"] .eyebrow{color:var(--muted)}
+/* at a glance: one light grey band, 4 columns, thin vertical dividers */
+html[data-look="band"] .view .stats{background:var(--sunk)!important;border:0!important;border-radius:0!important;grid-template-columns:repeat(4,1fr)!important;gap:16px 0!important;padding:16px 0!important}
+html[data-look="band"] .view .stat{padding:0 20px!important;border-left:1px solid #dcdcdc}
+html[data-look="band"] .view .stat:nth-child(4n+1){border-left:0}
+html[data-look="band"] .view .stat .k{font-size:12.5px;color:var(--muted)}
+html[data-look="band"] .view .stat .v{font:700 19px/1.25 var(--f-display)!important;letter-spacing:-.01em}
+html[data-look="band"] .tn{font-size:12.5px;color:var(--muted);line-height:1.4}
+@media (prefers-color-scheme:dark){html[data-look="band"]:not([data-theme="light"]) .view .stat{border-left-color:#3a3a3a}}
+@media (max-width:760px){html[data-look="band"] .view .stats{grid-template-columns:1fr 1fr!important}html[data-look="band"] .view .stat:nth-child(odd){border-left:0}html[data-look="band"] .view .stat:nth-child(even){border-left:1px solid #dcdcdc}
+  html[data-look="band"] header.top .wrap{margin-top:0;padding:24px 18px 14px}html[data-look="band"] main .wrap{padding:24px 18px 48px}}
+/* key points: small green dots, hairline between lines */
+html[data-look="band"] .view ul.bul{list-style:none;padding-left:0;gap:0}
+html[data-look="band"] .view ul.bul li{position:relative;padding:9px 0 9px 18px;border-bottom:1px solid var(--line)}
+html[data-look="band"] .view ul.bul li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+html[data-look="band"] .view .sumcard.verdict{border-top:0!important;background:transparent!important}
+html[data-look="band"] .view .sumcard.verdict .bul{display:grid;grid-template-columns:1fr!important}
+html[data-look="band"] .view .sumcard.verdict li{font:400 15px/1.5 var(--f-body)}
+/* tabs and jump links in the accent */
+html[data-look="band"] nav.tabs a[aria-current="page"]{border-bottom-color:var(--accent)}
+html[data-look="band"] .otp a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+html[data-look="band"] .answer .an,html[data-look="band"] .conf-medium{color:var(--accent)}
+
+/* print in the band look: capital ink titles, grey glance band, green-dot key points */
+html[data-look="band"] .pbody h3{color:var(--fg);font-size:8.6pt;letter-spacing:.09em;font-weight:700;margin:10px 0 4px}
+html[data-look="band"] .ptiles{background:#f2f2f2;border:0;grid-template-columns:repeat(4,1fr);row-gap:6px;padding:6px 0}
+html[data-look="band"] .ptiles>div{border-right:0;border-left:1px solid #dcdcdc;padding:0 8px}
+html[data-look="band"] .ptiles>div:nth-child(4n+1){border-left:0}
+html[data-look="band"] .ptiles b{font-size:11pt}
+html[data-look="band"] .pbody ul{list-style:none;padding-left:0}
+html[data-look="band"] .pbody ul li{position:relative;padding:2px 0 2px 10px;border-bottom:.5px solid var(--line)}
+html[data-look="band"] .pbody ul li::before{content:"";position:absolute;left:1px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* band: black top section, white text, Download PDF / Word as clear buttons */
+html[data-look="band"]{--hdr-fg:#ffffff;--hdr-muted:rgba(255,255,255,.66);--hdr-link:#9fd3c0;--hdr-eyebrow:rgba(255,255,255,.6);--hdr-line:rgba(255,255,255,.16)}
+html[data-look="band"] header.top .wrap{background:#111110!important;color:#fff}
+html[data-look="band"] header.top .oneliner{color:rgba(255,255,255,.78)!important}
+html[data-look="band"] header.top .sd-single_source{color:rgba(255,255,255,.66)}
+html[data-look="band"] header.top .tlegend .sd-estimate{color:#fff}
+html[data-look="band"] .logo{box-shadow:0 0 0 1px rgba(255,255,255,.18)!important}
+html[data-look="band"] header.top .sbtn{color:#9fd3c0!important}
+html[data-look="band"] header.top .btn{background:#ffffff!important;color:#111110!important;border:1px solid #ffffff!important;padding:10px 18px!important;font-size:14px!important;font-weight:650!important;border-radius:6px!important;display:inline-flex;align-items:center;gap:8px}
+html[data-look="band"] header.top .btn.ghost{background:transparent!important;color:#ffffff!important;border:1px solid rgba(255,255,255,.55)!important}
+html[data-look="band"] header.top .btn:hover{text-decoration:none;opacity:.88}
+html[data-look="band"] header.top .btn::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-look="band"] .hdr-dl{gap:10px}
+html[data-look="band"] .hdr-actions{gap:12px}
+
+/* band: gold instead of green everywhere (accent, verified, tailwinds, links, charts) */
+html[data-look="band"]{--accent:#9a7a2c;--accent-soft:#f4ecd8;--gold:#9a7a2c;--good:#9a7a2c;--good-soft:#f4ecd8;--map-market:#e3cf97;--hdr-link:#e2c16f}
+@media (prefers-color-scheme:dark){html[data-look="band"]:not([data-theme="light"]){--accent:#e2c16f;--accent-soft:#33291a;--gold:#e2c16f;--good:#e2c16f;--good-soft:#33291a;--map-market:#8a6f2e;--hdr-link:#e2c16f}}
+html[data-look="band"] header.top .sbtn{color:#e2c16f!important}
+
+/* header: research details small on the top line; trust legend aligned right */
+.toprow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.topmeta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;color:var(--hdr-muted)}
+.legendrow{display:flex;justify-content:flex-end;font-size:12px;color:var(--hdr-muted)}
+.legendrow .tlegend{gap:4px 14px;justify-content:flex-end}
+@media (max-width:640px){.legendrow{justify-content:flex-start}.legendrow .tlegend{justify-content:flex-start}}
+
+/* Option B */
+.bmetrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fg);border-bottom:1px solid var(--line);margin:4px 0 22px}
+.bm{padding:16px 20px;border-left:1px solid var(--line);min-width:0}
+.bm:first-child{border-left:0;padding-left:0}
+.bm .k{font-size:12.5px;color:var(--muted)}
+.bm .v{font:700 30px/1.15 var(--f-display);letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bm .d{font-size:13px;margin-top:4px}
+.bm .s{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.bm.miss .v{color:var(--muted);opacity:.55;font-size:22px;margin-top:10px}
+.gapt{color:var(--bad)}
+.up{color:var(--accent);font-weight:650}
+.bsplit{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:start;margin-bottom:26px}
+.bsplit>.binsight:only-child{grid-column:1 / -1}
+.binsight{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
+.binsight .lbl{font:700 12px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.binsight p{margin:0 0 10px}
+.view > .block > .binsight{margin:-6px 0 20px}
+@media (max-width:760px){.bmetrics{grid-template-columns:1fr 1fr}.bm{padding:14px 12px}.bm:nth-child(odd){border-left:0;padding-left:0}.bsplit{grid-template-columns:1fr}}
+/* timeline, newest first */
+.tl{position:relative;margin:4px 0 0 8px;padding-left:28px}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tev{position:relative;display:grid;grid-template-columns:96px 1fr auto;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tev:before{content:"";position:absolute;left:-27px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tev.big:before{background:var(--accent)}
+.tev .dt{font:600 13px var(--f-body);color:var(--muted)}
+.tev .num{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tev.soft .num,.tev.soft .what{color:var(--muted)}
+.ttag{font:700 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;margin-left:8px;color:var(--muted)}
+.ttag.tf{color:var(--accent)} .ttag.tt{color:var(--fg)}
+@media (max-width:640px){.tev{grid-template-columns:72px 1fr}.tev .num{grid-column:2}}
+
+/* Option C */
+.kagrid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.kah{display:flex;justify-content:space-between;align-items:baseline;font:700 12.5px var(--f-body);text-transform:uppercase;letter-spacing:.09em;padding-bottom:8px;border-bottom:1px solid var(--fg)}
+.kah em{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12.5px}
+.kafact{display:grid;grid-template-columns:16px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.kafact .sd{margin-left:0}
+.kav{font-weight:650;text-align:right;max-width:28ch}
+.kaask{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kaask b{display:block;font-weight:650}
+.kaask .muted{font-size:13px;display:block}
+.kabox{width:14px;height:14px;border:1.5px solid var(--fg);border-radius:3px;margin-top:4px}
+.kacopy{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:650;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+.kanote{margin-left:10px;font-size:13px;color:var(--accent)}
+@media (max-width:760px){.kagrid{grid-template-columns:1fr;gap:20px}}
 </style>
 
 <header class="top"><div class="wrap" id="hdr"></div></header>
@@ -484,7 +622,7 @@ html[data-look="mono-luxe"] header.top .st-accent{background:#fff;color:#9a7a2c;
 "use strict";
 const RAW_HTML = '<!doctype html>\n' + document.documentElement.outerHTML.replace(/<script type="application\/octet-stream" id="pdf-b64">[\s\S]*?<\/script>/,'');
 const D = JSON.parse(document.getElementById('dossier-data').textContent);
-{ const lk=new URLSearchParams(location.search).get('look')||(D.meta||{}).look||'midnight-gold'; if(lk!=='navy') document.documentElement.dataset.look=lk; }
+{ const lk=new URLSearchParams(location.search).get('look')||(D.meta||{}).look||'band'; if(lk!=='navy') document.documentElement.dataset.look=lk; }
 const C = D.company || {}, M = D.market || {}, A = D.analysis || {}, META = D.meta || {};
 const COMPS = D.competitors || [];
 
@@ -602,7 +740,7 @@ const AV = A.audience_view||null;
   let by=''; if(stKind&&/acqui/i.test(stTxt)){ const m=stTxt.match(/\b(?:by|with)\s+(.+)/); if(m) by=caps(m[1]); if(!by){ const m2=stTxt.match(/^(.+?)\s+(?:signed|agreed|has agreed|to acquire|acquired)/i); if(m2) by=caps(m2[1]); } }
   const stBadge = stKind ? `<span class="stbadge st-${stKind[0]}" title="${esc(stTxt)}">${esc(by?(stKind[1]==='Acquired'?'Acquired by ':'Being acquired by ')+by:stKind[1])}</span>` : '';
   document.getElementById('hdr').innerHTML = `
-    <div class="eyebrow">${esc(lens)}</div>
+    <div class="toprow"><div class="eyebrow">${esc(lens)}</div><div class="topmeta">    <span>Researched ${esc(today)}</span>${META.skill_version?`<span>Method ${/^\d/.test(META.skill_version)?'v':''}${esc(META.skill_version)}</span>`:''}<span>${SRC.length} sources</span>${(META.connectors_used||[]).length?`<span>Data: ${esc(META.connectors_used.join(', '))}</span>`:''}</div></div>
     <div class="idrow"><div class="logo${C.logo_wide?' wide':''}">${TOPIC ? '?' : (logo || esc(initials))}</div>
       <div style="display:grid;gap:4px;min-width:0"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1>${esc(name)}</h1>${stBadge}</div>
       <div class="metaline">${[site,li,dl].filter(Boolean).join('<span>·</span>')}</div></div><div class="hdr-actions"><div class="hdr-dl">${brief}</div>${SNAP?'':`<div class="share" role="group" aria-label="Send this report"><span class="k">Send</span>
@@ -615,7 +753,7 @@ const AV = A.audience_view||null;
     <p class="oneliner">${TOPIC ? fv(TP.definition,null,{nobadge:true}) : fv(C.one_liner,null,{nobadge:true})}</p>
     ${!TOPIC&&(D.analogues||[]).length?`<p class="analogue"><span class="muted">Often compared to</span>${D.analogues.map(a=>`<b>${esc(a.name)}</b>${a.country?' ('+esc(a.country)+')':''}${refs(a.fact)}`).join(', ')}</p>`:''}
     ${TOPIC?'':`<div class="chips">${chips}</div>`}
-    <div class="metaline"><span>Researched ${esc(today)}</span>${META.skill_version?`<span>Method ${/^\d/.test(META.skill_version)?'v':''}${esc(META.skill_version)}</span>`:''}<span>${SRC.length} sources</span>${(META.connectors_used||[]).length?`<span>Data: ${esc(META.connectors_used.join(', '))}</span>`:''}<span class="tlegend" aria-label="Trust markers"><span><b class="sd sd-verified" style="margin:0">●</b> Verified</span><span><b class="sd sd-single_source" style="margin:0">◐</b> One source</span><span><b class="sd sd-estimate" style="margin:0">○</b> Estimate</span><span><b class="sd sd-conflict" style="margin:0">◆</b> Sources disagree</span><span><b class="sd sd-stale" style="margin:0">◷</b> Stale</span></span></div>`;
+    <div class="legendrow"><span class="tlegend" aria-label="Trust markers"><span><b class="sd sd-verified" style="margin:0">●</b> Verified</span><span><b class="sd sd-single_source" style="margin:0">◐</b> One source</span><span><b class="sd sd-estimate" style="margin:0">○</b> Estimate</span><span><b class="sd sd-conflict" style="margin:0">◆</b> Sources disagree</span><span><b class="sd sd-stale" style="margin:0">◷</b> Stale</span></span></div>`;
 })();
 
 /* ---------- send this report: email, chat, WhatsApp, the device share sheet ---------- */
@@ -733,19 +871,22 @@ function vOverview(){
   // one headline value per tile; the full text (ranges, other sources) shows on hover
   const head = (f,key)=>{ const full=String(short(f,key)).replace(/<[^>]+>/g,''); let h=full.split(/\s*[;(]\s*/)[0].replace(/,\s*$/,'').trim(); if(h.length>22) h=h.split(/,\s*/)[0]; if(h.length>26) h=h.slice(0,24).replace(/\s+\S*$/,'')+'…'; return [h||full,full]; };
   const tm = (k,f,key)=>{ if(SNAP&&!(f&&isFact(f)&&f.status!=='not_found')) return ''; const [h,full]=head(f,key);
-    return `<div class="stat" title="${esc(full)}"><span class="k">${k}</span><span class="v">${esc(h)}</span>${h!==full?`<span class="muted" style="font-size:12px">Hover for detail</span>`:''}${f&&isFact(f)?`<span>${badge(f)}${refs(f)}</span>`:''}</div>`; };
+    return `<div class="stat" title="${esc(full)}"><span class="k">${k}</span><span class="v">${esc(h)}</span>${h!==full?`<span class="tn">${esc((()=>{ let r=full.slice(full.indexOf(h)+h.length).trim().replace(/^\(([^)]*)\)/,'$1').replace(/^[\s;,]+/,'').replace(/\)$/,'').trim(); return r.length>70?r.slice(0,68).replace(/\s+\S*$/,'')+'…':r; })())}</span>`:''}${f&&isFact(f)?`<span>${badge(f)}${refs(f)}</span>`:''}</div>`; };
   const nDirect = COMPS.filter(c=>c.kind==='direct').length;
+  const ceo = [...(C.founders||[]),...(C.key_people||[])].find(p=>/\bCEO\b|chief executive/i.test(p.role||''));
   const tw = (M.trends||[]).filter(t=>t.kind==='tailwind').length, hw=(M.trends||[]).filter(t=>t.kind==='headwind').length;
   return `<section class="view">
-    ${summaryBlock()}
-    <div class="stats">
+    ${TOPIC?'':'<div class="block glance"><h2>At a glance</h2>'}    <div class="stats">
       ${TOPIC?`<div class="stat"><span class="k">Providers mapped</span><span class="v num">${COMPS.length}</span></div><div class="stat"><span class="k">Adopters found</span><span class="v num">${(C.top_clients||[]).length}</span></div>`
-        :SNAP?'':`${tm('Total raised',C.total_funding_usd,'total_funding_usd')}${tm('Headcount',C.headcount)}`}
+        :`${tm('Founded',C.founded_year)}${tm('Headquarters',C.hq)}${ceo?`<div class="stat"><span class="k">CEO</span><span class="v">${esc(ceo.name)}</span><span class="tn">${esc(ceo.role||'')}</span></div>`:''}${tm('Employees',C.headcount)}
+      ${tm('Revenue',TR.revenue)}${tm('Total raised',C.total_funding_usd,'total_funding_usd')}${tm('Last round',C.last_round)}${isFact(VCHK.latest_valuation_usd)&&VCHK.latest_valuation_usd.status!=='not_found'?tm('Valuation',VCHK.latest_valuation_usd,'valuation_usd'):''}`}
       ${tm('Market size (TAM)',M.tam,'usd')}
       ${tm('Market growth',M.growth_rate)}
       <div class="stat"${TOPIC?' hidden':''}><span class="k">Competitors mapped</span><span class="v num">${COMPS.length}</span><span class="muted" style="font-size:12px">${nDirect} direct</span></div>
       ${SNAP&&!(M.trends||[]).length?'':`<div class="stat"><span class="k">Industry</span><span class="v num">${tw} <span style="color:var(--good)">▲</span> ${hw} <span style="color:var(--bad)">▼</span></span><span class="muted" style="font-size:12px">tailwinds · headwinds</span></div>`}
     </div>
+    ${TOPIC?'':'</div>'}
+    ${summaryBlock()}
     <div class="grid2"${TOPIC?' hidden':''}>
       <div class="card block"><h3>Global presence</h3><div class="chart" id="map"></div>
         <div class="map-legend"><span><i class="sw" style="background:var(--map-market)"></i>Markets served</span><span><i class="sw" style="background:var(--accent);border-radius:50%"></i>Office</span><span><i class="sw" style="background:var(--bad);border-radius:50%"></i>Headquarters</span></div></div>
@@ -827,10 +968,8 @@ function positioningBlock(){
 function fundingBlock(){
   const rounds = (C.funding_rounds||[]).slice().sort((a,b)=>String(val(a.date)||'').localeCompare(String(val(b.date)||'')));
   return `    <div class="block"><h2>Funding rounds</h2>
-      <div class="stats"><div class="stat"><span class="k">Total raised</span><span class="v">${short(C.total_funding_usd,'total_funding_usd')}</span><span>${badge(C.total_funding_usd)}${refs(C.total_funding_usd)}</span></div>
-        <div class="stat"><span class="k">Last round</span><span class="v${String(short(C.last_round)).length>24?' long':''}">${short(C.last_round)}</span><span>${refs(C.last_round)}</span></div>
-        <div class="stat"><span class="k">Investors</span><span style="font-size:13.5px">${fv(C.investors,null,{nobadge:true})}</span></div></div>
-      ${rounds.length?`<div class="card chart" id="funding-chart"></div>
+      ${bRow([bMetric('Total raised',C.total_funding_usd,'total_funding_usd'),bMetric('Last round',C.last_round),bMetric('Latest valuation',VCHK.latest_valuation_usd,'valuation_usd'),bMetric('Investors',(CT.investor_quality||[]).length||(String(val(C.investors)||'').split(/,\s*/).filter(Boolean).length)||null)])}
+      ${rounds.length?`<div class="bsplit"><div class="card chart" id="funding-chart"></div>${bInsight(answerFor(/valuation|cap table/i))}</div>
       <div class="tscroll"><table><thead><tr><th>Date</th><th>Round</th><th>Amount</th><th>Lead</th><th>Others</th><th>Valuation</th></tr></thead><tbody>
       ${rounds.map(r=>`<tr><td class="n">${fv(r.date,null,{nobadge:true})}</td><td>${esc(r.round||'')}</td><td class="n">${fv(r.amount_usd,'amount_usd')}</td><td>${fv(r.lead_investors,null,{nobadge:true})}</td><td>${fv(r.other_investors,null,{nobadge:true})}</td><td class="n">${r.valuation_usd?fv(r.valuation_usd,'valuation_usd'):'—'}</td></tr>`).join('')}
       </tbody></table></div>`:none('No funding rounds found.')}</div>
@@ -844,10 +983,7 @@ function capTableBlock(){
       ${IQ.length?`<div class="tscroll"><table><thead><tr><th>Investor</th><th>Type</th><th>Quality</th><th>Rounds</th><th>Why it matters</th></tr></thead><tbody>
       ${IQ.map(i=>`<tr><td><b>${esc(i.name||'')}</b>${refs(i.fact)}</td><td>${esc((i.type||'').replace(/_/g,' '))}</td><td>${pill((TIER[i.tier]||TIER.other)[0],(TIER[i.tier]||TIER.other)[1])}</td><td class="muted">${esc((i.rounds||[]).join(', '))}</td><td style="min-width:240px">${esc(i.signal||'')}</td></tr>`).join('')}
       </tbody></table></div>`:''}
-      <div class="grid2">
-        <div class="card block"><h3>Ownership</h3>${dl([['Founders own',CT.founder_ownership],['Option pool',CT.option_pool],['Other ownership notes',CT.ownership_notes]])}</div>
-        <div class="card block"><h3>Terms</h3>${dl([['Preferences, ratchets, notes',CT.terms],['Debt',CT.debt]])}</div>
-      </div>
+      ${knowAsk([['Total raised',C.total_funding_usd,'usd'],['Last round',C.last_round],['Latest valuation',VCHK.latest_valuation_usd,'valuation_usd'],['Implied multiple',VCHK.implied_multiple],['Founders own',CT.founder_ownership],['Option pool',CT.option_pool],['Other ownership',CT.ownership_notes],['Preferences, ratchets, SAFEs',CT.terms],['Debt',CT.debt]],'Cap table: what we know / what to ask')}
       <div class="card block"><h3>Is the valuation in line with similar deals?</h3>${dl([['Latest valuation',VCHK.latest_valuation_usd,'valuation_usd'],['Implied multiple',VCHK.implied_multiple]])}
       ${P.length?`<div class="tscroll"><table><thead><tr><th>Peer</th><th>Date</th><th>Round</th><th>Valuation</th><th>Revenue</th><th>Multiple</th></tr></thead><tbody>
       ${P.map(x=>`<tr><td><b>${esc(x.company||'')}</b>${refs(x.fact)}</td><td class="n">${esc(x.date||'')}</td><td>${esc(x.round||'')}</td><td class="n">${x.valuation_usd?fmtUSD(x.valuation_usd):'—'}</td><td class="n">${x.revenue_usd?fmtUSD(x.revenue_usd):'—'}</td><td>${esc(x.multiple||'—')}</td></tr>`).join('')}
@@ -855,23 +991,79 @@ function capTableBlock(){
     </div>
 `;
 }
+
+/* ---------- Option B building blocks: big figures, chart, "what it means" ---------- */
+function headline(f,key){ const full=String(short(f,key)).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  const gx=/\bto\b/.test(full)&&full.match(/(?:about\s+)?\d+(?:\.\d+)?x\b[^,;)]*/i); if(gx) return {h:gx[0].trim().replace(/^./,c=>c.toUpperCase()), full, rest:full.replace(gx[0],'').replace(/[,;\s]+$/,'').trim().slice(0,64)};
+  const m=full.match(/^\s*((?:about|around|over|under|more than|~|≈)\s*)?[$€£]?\d[\d,.]*(?:\s?[-–]\s?[$€£]?\d[\d,.]*)?\s?(?:k|m|b|bn|million|billion)?\b\+?%?/i);
+  if(m && m[0].trim().length>=2){ const h=m[0].trim(); let rest=full.slice(m[0].length).trim().replace(/^\(([^)]*)\)/,'$1').replace(/^[\s;,]+/,'').replace(/\)$/,'').trim(); if(rest.length>64) rest=rest.slice(0,62).replace(/\s+\S*$/,'')+'…'; return {h, full, rest}; } let h=full.split(/\s*[;(]\s*/)[0].replace(/,\s*$/,'').trim(); if(h.length>22) h=h.split(/,\s*/)[0]; if(h.length>26) h=h.slice(0,24).replace(/\s+\S*$/,'')+'…';
+  let rest=full.slice(full.indexOf(h)+h.length).trim().replace(/^\(([^)]*)\)/,'$1').replace(/^[\s;,]+/,'').replace(/\)$/,'').trim(); if(rest.length>64) rest=rest.slice(0,62).replace(/\s+\S*$/,'')+'…';
+  return {h:h||full, full, rest}; }
+function bMetric(label,f,key,delta){
+  const missing=!f || (isFact(f)&&(f.status==='not_found'||f.value==null));
+  if(missing){ const n=String((f&&f.note)||''); const m=n.match(/ask (?:for |the )?[^.;]*/i); const ask=m?m[0].replace(/^./,c=>c.toUpperCase()):'Ask the company'; return `<div class="bm miss"><div class="k">${esc(label)}</div><div class="v">Not found</div><div class="d gapt">${esc(ask.length>60?ask.slice(0,58).replace(/\s+\S*$/,'')+'…':ask)}</div></div>`; }
+  if(!isFact(f)) return `<div class="bm"><div class="k">${esc(label)}</div><div class="v">${esc(String(f))}</div>${delta?`<div class="d">${delta}</div>`:''}</div>`;
+  const H=headline(f,key);
+  return `<div class="bm" title="${esc(H.full)}"><div class="k">${esc(label)}</div><div class="v">${esc(H.h)}</div>${delta?`<div class="d">${delta}</div>`:''}<div class="s">${badge(f)} ${esc(H.rest)}${refs(f)}</div></div>`; }
+const bRow = items => `<div class="bmetrics">${items.filter(Boolean).join('')}</div>`;
+function bInsight(points, label){ const xs=(points||[]).filter(Boolean).slice(0,2); if(!xs.length) return '';
+  return `<div class="binsight"><div class="lbl">${esc(label||'What it means')}</div>${xs.map((x,i)=>`<p${i?' class="muted"':''}>${esc(x)}</p>`).join('')}</div>`; }
+function answerFor(re){ const a=(A.answers||[]).find(x=>re.test(x.question||'')); return a?a.answer:null; }
+function arrChart(H){
+  const pts=H.filter(h=>typeof h.arr_usd==='number').slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  if(pts.length<2) return '';
+  const W=560,Hh=220,l=48,r=20,t=22,b=34, mx=Math.max(...pts.map(p=>p.arr_usd))*1.08;
+  const toD=d=>{ const m=String(d).match(/(\d{4})(?:-(\d{1,2}))?/); return m?(+m[1])*12+((+m[2]||1)-1):0; }, d0=toD(pts[0].date), d1=toD(pts[pts.length-1].date)||d0+1;
+  const X=p=>l+(W-l-r)*((toD(p.date)-d0)/Math.max(1,d1-d0)), Y=v=>Hh-b-(Hh-t-b)*(v/mx);
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], lab=d=>{ const x=String(d).match(/(\d{4})(?:-(\d{1,2}))?/)||[]; return (MON[(+x[2]||1)-1])+' '+String(x[1]||'').slice(2); };
+  const grid=[0,.5,1].map(f=>`<line x1="${l}" y1="${Y(mx*f/1.08)}" x2="${W-r}" y2="${Y(mx*f/1.08)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(mx*f/1.08)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmtUSD(mx*f/1.08)}</text>`).join('');
+  const poly=pts.map(p=>`${X(p).toFixed(1)},${Y(p.arr_usd).toFixed(1)}`).join(' ');
+  const keyIdx=new Set([0,pts.length-1,Math.floor((pts.length-1)/2)]);
+  return `<div class="bchart"><div class="small muted" style="margin-bottom:4px">ARR over time</div><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="ARR from ${fmtUSD(pts[0].arr_usd)} to ${fmtUSD(pts[pts.length-1].arr_usd)}">${grid}
+    <polyline fill="none" stroke="var(--accent)" stroke-width="3" points="${poly}"/>
+    ${pts.map((p,i)=>`<circle cx="${X(p)}" cy="${Y(p.arr_usd)}" r="${i===pts.length-1?6:4.5}" fill="var(--accent)"><title>${lab(p.date)}: ${fmtUSD(p.arr_usd)}</title></circle>${keyIdx.has(i)?`<text x="${X(p)}" y="${Y(p.arr_usd)-11}" text-anchor="${i===pts.length-1?'end':'middle'}" font-size="12" font-weight="700" fill="var(--fg)">${fmtUSD(p.arr_usd)}</text>`:''}<text x="${X(p)}" y="${Hh-12}" text-anchor="middle" font-size="11" fill="var(--muted)">${lab(p.date)}</text>`).join('')}
+  </svg></div>`; }
+function growthDelta(H){ const pts=H.filter(h=>typeof h.arr_usd==='number').slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  if(pts.length<2||!pts[0].arr_usd) return ''; const x=pts[pts.length-1].arr_usd/pts[0].arr_usd; const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m]=String(pts[0].date).split('-');
+  return `<span class="up">▲ ${x>=10?Math.round(x):x.toFixed(1).replace(/\.0$/,'')}x</span> <span class="muted">since ${MON[(+m||1)-1]} ${y}</span>`; }
+/* company timeline, newest first */
+function timelineBlock(){
+  const ev=[]; const ym=d=>String(d||'').slice(0,7);
+  (C.funding_rounds||[]).forEach(r=>{ const d=val(r.date); if(d) ev.push({d:ym(d),what:`<b>${esc(r.round||'Round')}</b>${r.lead_investors&&val(r.lead_investors)?', led by '+esc(String(val(r.lead_investors)).split(/[;(]/)[0]):''}`,num:typeof val(r.amount_usd)==='number'?fmtUSD(val(r.amount_usd)):'',tag:/talk|report|not closed/i.test(r.round||'')?'r':'f',big:/series/i.test(r.round||'')}); });
+  (TR.revenue_history||[]).forEach(h=>{ if(typeof h.arr_usd==='number') ev.push({d:ym(h.date),what:`<b>ARR ${fmtUSD(h.arr_usd)}</b>`,num:fmtUSD(h.arr_usd),tag:'t'}); });
+  (C.key_hires_and_leavers||[]).forEach(k=>ev.push({d:ym(k.date),what:`<b>${esc(k.name||'')}</b> ${k.change==='left'?'left':'joined'} as ${esc(k.role||'')}`,num:'',tag:'p2'}));
+  const roundMonths=new Set(ev.filter(e=>e.tag==='f'||e.tag==='r').map(e=>e.d));
+  (C.recent_news||[]).forEach(n=>{ const d=ym(n.date); if(/rais|series|seed|round|funding|talks/i.test(n.headline||'')&&roundMonths.has(d)) return; ev.push({d,what:esc(n.headline||''),num:'',tag:'p',url:n.url}); });
+  if(!ev.length) return '';
+  ev.sort((a,b)=>b.d.localeCompare(a.d));
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], lab=d=>{ const [y,m]=d.split('-'); return m?MON[+m-1]+' '+y:y; };
+  const TAG={f:['Funding','tf'],r:['Reported','tr'],t:['Traction','tt'],p:['News','tp'],p2:['Team','tp']};
+  return `<div class="block"><h2>Company timeline</h2><div class="tl">${ev.map(e=>`<div class="tev${e.big?' big':''}${e.tag==='r'?' soft':''}"><span class="dt">${lab(e.d)}</span><span class="what">${e.what}<span class="ttag ${TAG[e.tag][1]}">${TAG[e.tag][0]}</span></span><span class="num">${e.num}</span></div>`).join('')}</div></div>`; }
+
+/* ---------- Option C: what we know / what to ask ---------- */
+function knowAsk(fields, title){
+  const found=[], gaps=[];
+  fields.forEach(([label,f,key])=>{ if(!f||!isFact(f)) return; if(f.status==='not_found'||f.value==null) gaps.push([label,f]); else found.push([label,f,key]); });
+  if(!found.length && !gaps.length) return '';
+  const ask=(f)=>{ const n=String(f.note||'').replace(/\s+/g,' ').trim(); return n||'Ask the company'; };
+  const copyTxt=gaps.map(([l,f])=>'- '+l+': '+ask(f)).join('\n');
+  return `<div class="block ka"><h2>${esc(title||'What we know / what to ask')}</h2><div class="kagrid">
+    <div class="kacol"><div class="kah"><span>What we know</span><em>${found.length} facts</em></div>
+      ${found.length?found.map(([l,f,key])=>{ const H=headline(f,key); return `<div class="kafact" title="${esc(H.full)}"><span class="kadot">${badge(f)||'<span class="sd">·</span>'}</span><span class="kal">${esc(l)}</span><span class="kav">${esc(H.h)}${f.as_of?` <span class="muted">· ${esc(String(f.as_of).slice(0,7))}</span>`:''}${refs(f)}</span></div>`; }).join(''):'<p class="muted">Nothing confirmed yet.</p>'}
+    </div>
+    <div class="kacol"><div class="kah"><span>What to ask</span><em>${gaps.length} gaps</em></div>
+      ${gaps.length?gaps.map(([l,f])=>`<div class="kaask"><span class="kabox"></span><span><b>${esc(l)}</b><span class="muted">${esc(ask(f))}</span></span></div>`).join('')+`<a href="#" class="kacopy" data-copy="${esc(copyTxt)}">Copy as request list →</a><span class="kanote" aria-live="polite"></span>`:'<p class="muted">Nothing missing for this part.</p>'}
+    </div></div></div>`; }
+document.addEventListener('click',async e=>{ const a=e.target.closest('[data-copy]'); if(!a) return; e.preventDefault();
+  const n=a.parentNode.querySelector('.kanote'); try{ await navigator.clipboard.writeText((C.name||'')+': information request\n'+a.dataset.copy); if(n) n.textContent='Copied.'; }catch(_){ if(n) n.textContent='Copy failed.'; } setTimeout(()=>{ if(n) n.textContent=''; },3000); });
 function vTraction(){
   const tile=(k,f,key)=>`<div class="stat"><span class="k">${k}</span><span class="v${String(short(f,key)).length>16?' long':''}">${short(f,key)}</span>${f&&isFact(f)&&f.status!=='not_found'?`<span>${badge(f)}${refs(f)}</span>`:''}</div>`;
   const H = TR.revenue_history||[];
   return `<section class="view">
-    <p class="muted" style="font-size:13.5px">The strongest evidence that the business works. Most of these numbers are private: "Not found" means no public source, and the note says where to get it.</p>
-    <div class="stats">${tile('Revenue (ARR/MRR)',TR.revenue)}${tile('Growth',TR.revenue_growth)}${tile('Net revenue retention',TR.nrr)}${tile('Customers',TR.customers)}</div>
-    ${H.length?`<div class="block"><h2>Revenue over time</h2><div class="tscroll"><table><thead><tr><th>Date</th><th>ARR</th></tr></thead><tbody>${H.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(h=>`<tr><td class="n">${esc(h.date||'')}</td><td class="n">${h.arr_usd?fmtUSD(h.arr_usd):'—'}${refs(h.fact)}${badge(h.fact)}</td></tr>`).join('')}</tbody></table></div></div>`:''}
-    <div class="grid2">
-      <div class="block"><h2>Revenue</h2>${dl([['ARR / MRR',TR.revenue],['Growth rate',TR.revenue_growth],['Revenue quality',TR.revenue_quality]])}</div>
-      <div class="block"><h2>Retention</h2>${dl([['Net revenue retention',TR.nrr],['Gross retention',TR.gross_retention],['Churn',TR.churn],['Cohorts',TR.cohorts]])}</div>
-    </div>
-    <div class="grid2">
-      <div class="block"><h2>Engagement</h2>${dl([['Daily active users',TR.dau],['Monthly active users',TR.mau],['DAU/MAU',TR.dau_mau],['Usage',TR.usage]])}</div>
-      <div class="block"><h2>Customers</h2>${dl([['Customers',TR.customers],['Concentration',TR.concentration],['Largest customer share',TR.largest_customer_share]])}
-        ${(C.top_clients||[]).length?`<p class="muted" style="font-size:13px">${C.top_clients.length} named clients and case studies are in <a href="#clients">Clients &amp; Partners</a>.</p>`:''}</div>
-    </div>
-    <div class="block"><h2>Pipeline and sales</h2>${dl([['Pipeline / bookings',TR.pipeline],['Average deal size',TR.average_deal_size],['Sales cycle',TR.sales_cycle],['Self-serve vs sales-led',TR.sales_mix]])}</div>
+    ${bRow([bMetric('ARR',TR.revenue,null,growthDelta(H)),bMetric('Customers',TR.customers),bMetric('ARR per customer',TR.average_deal_size),bMetric('Net revenue retention',TR.nrr)])}
+    <div class="bsplit">${arrChart(H)}${bInsight((A.lens||{}).traction||S0().traction)}</div>
+    ${knowAsk([['ARR',TR.revenue],['Growth',TR.revenue_growth],['Customers',TR.customers],['ARR per customer',TR.average_deal_size],['Revenue quality',TR.revenue_quality],['Self-serve vs sales-led',TR.sales_mix],['Net revenue retention',TR.nrr],['Gross retention',TR.gross_retention],['Churn',TR.churn],['Cohorts',TR.cohorts],['Customer concentration',TR.concentration],['Largest customer share',TR.largest_customer_share],['Daily / monthly active users',TR.dau_mau],['Usage',TR.usage],['Pipeline / bookings',TR.pipeline],['Sales cycle',TR.sales_cycle]])}
+    ${(C.top_clients||[]).length?`<p class="muted" style="font-size:13px">${C.top_clients.length} named clients and case studies are in <a href="#clients">Clients &amp; Partners</a>.</p>`:''}
   </section>`;
 }
 function moatBlock(){
@@ -971,9 +1163,8 @@ function vMarket(){
   const est = M.third_party_estimates||[];
   return `<section class="view">
     <div class="block"><h2>Market size</h2>
-      <div class="grid3">${[['TAM','Everyone who could buy this',M.tam],['SAM','What it can serve today',M.sam],['SOM','Realistic 5-year share',M.som]].map(([k,d,f])=>`
-        <div class="card block" style="gap:6px"><div class="eyebrow">${k} · ${d}</div>${(()=>{ const full=String(short(f,'usd')).replace(/<[^>]+>/g,''); let h=full.split(/\s*[;(]\s*/)[0].replace(/,\s*$/,'').trim(); if(h.length>22) h=h.split(/,\s*/)[0]; return `<div style="font:700 30px var(--f-display)" class="num" title="${esc(full)}">${esc(h||full)}</div>${h&&h!==full?`<div class="muted" style="font-size:12.5px">${esc(full)}</div>`:''}`; })()}<div style="font-size:13px">${badge(f)}${refs(f)}</div>${f&&f.method?`<p class="muted" style="font-size:13px">${esc(f.method)}</p>`:''}${f&&f.note?`<p class="muted" style="font-size:13px">${esc(f.note)}</p>`:''}</div>`).join('')}</div>
-      ${M.growth_rate?`<p>Growth: ${fv(M.growth_rate,null,{note:true})}</p>`:''}
+      ${bRow([bMetric('TAM · everyone who could buy',M.tam,'usd'),bMetric('SAM · what it can serve today',M.sam,'usd'),bMetric('SOM · realistic 5-year share',M.som,'usd'),bMetric('Market growth',M.growth_rate)])}
+      ${bInsight(S0().market)}
       ${est.length?`<div class="card block"><h3>Published estimates, side by side</h3><p class="muted" style="font-size:13px">Estimates differ mostly because each publisher defines the market differently. Hover a bar for the definition.</p><div class="chart" id="estimates"></div></div>`:''}
       ${bottomUpBlock()}
     </div>
@@ -1198,15 +1389,13 @@ const grp = (title, sub) => `<div class="grp"><h2>${esc(title)}</h2>${sub?`<p cl
 function vOverviewAll(){
   if(TOPIC) return vOverview();
   return `<section class="view">${inner(vOverview())}
-    <div class="block"><h2>Recent news</h2>${(C.recent_news||[]).length?`<ul class="clean">${C.recent_news.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(n=>`<li class="card" style="padding:12px 14px;display:grid;gap:3px"><span class="mono muted">${esc(n.date||'')}</span><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.headline)}</b></a><span class="muted" style="font-size:13.5px">${esc(n.why_it_matters||'')}</span></li>`).join('')}</ul>`:none()}</div>
+    ${timelineBlock()}
   </section>`;
 }
 function vFounders(){
   return `<section class="view">
+    ${knowAsk([['Founded',C.founded_year],['Founded in',C.founded_location],['Headquarters',C.hq],['Legal entity',C.legal_entity],['Status',C.status],['Headcount',C.headcount],['Headcount trend',C.headcount_trend]],'Identity')}
     <div class="grid2">
-      <div class="block"><h2>Identity</h2>${dl([
-        ['Founded',C.founded_year],['Founded in',C.founded_location],['Headquarters',C.hq],['Legal entity',C.legal_entity],['Status',C.status],
-        ['Headcount',C.headcount],['Headcount trend',C.headcount_trend]])}</div>
       <div class="block"><h2>Offices and markets</h2>${(C.offices||[]).length?`<div class="tscroll"><table><thead><tr><th>City</th><th>Country</th><th>Role</th></tr></thead><tbody>
         ${C.offices.map(o=>`<tr><td>${esc(o.city||'')}${refs(o.fact)}</td><td>${esc(o.country||'')}</td><td>${esc((o.role||'').replace(/_/g,' '))}</td></tr>`).join('')}</tbody></table></div>`:none()}
         ${(C.markets_served||[]).length?`<div class="chips" style="margin-top:10px">${C.markets_served.map(m=>`<span class="chip">${esc(m.country_or_region)}${refs(m.fact)}</span>`).join('')}</div>`:''}</div>
@@ -1228,7 +1417,7 @@ function vProductAll(){
       <div class="card block"><h3>Features</h3>${(C.features||[]).length?`<ul class="clean">${C.features.map(f=>`<li class="feat"><b>${esc(f.name)}${refs(f.fact)}</b><span class="muted">${esc(f.description||'')}</span></li>`).join('')}</ul>`:none()}</div>
       <div class="card block"><h3>Use cases</h3>${(C.use_cases||[]).length?`<ul class="clean">${C.use_cases.map(f=>`<li class="feat"><b>${esc(f.name)}${refs(f.fact)}</b><span class="muted">${esc(f.description||'')}</span></li>`).join('')}</ul>`:none()}</div>
     </div>
-    <div class="block"><h2>Public signals</h2>${dl([['Web traffic',tr.web_traffic],['App downloads',tr.app_downloads],['Reviews',tr.reviews],['Open roles',tr.open_roles]])}</div>
+    <div class="block"><h2>Public signals</h2>${dl([['Reviews',tr.reviews],['Open roles',tr.open_roles],...(tr.app_downloads&&tr.app_downloads.status!=='not_found'?[['App downloads',tr.app_downloads]]:[])])}</div>
   </section>`;
 }
 function vMarketAll(){
@@ -1245,7 +1434,6 @@ function vLens(){
     ${answersBlock()}
     ${AVx.headline_question?`<p class="lead">${esc(AVx.headline_question)}</p>`:''}
     ${grp('Traction')}
-    ${list(L.traction)}${LS('traction')}
     ${has.traction?inner(vTraction()):none('No traction data found.')}
     ${grp('Potential')}
     ${list(L.potential||A.investment_thesis)}${LS('potential')}
@@ -1280,8 +1468,9 @@ const P = {
 };
 const PRINTR = {
   overview(){
-    return `    ${P.h('Key findings')}${P.l((AV&&AV.key_findings)||S0().key_findings,4)}
-    ${P.tiles([['Total raised',C.total_funding_usd,'usd'],['Revenue',TR.revenue],['Headcount',C.headcount],['Market size',M.tam,'usd'],['Growth',M.growth_rate],['Competitors',COMPS.length]])}
+    const ceoP=[...(C.founders||[]),...(C.key_people||[])].find(p=>/\bCEO\b|chief executive/i.test(p.role||''));
+    return `${P.h('At a glance')}${P.tiles([['Founded',C.founded_year],['Headquarters',C.hq],['CEO',ceoP?ceoP.name:'—'],['Employees',C.headcount],['Revenue',TR.revenue],['Total raised',C.total_funding_usd,'usd'],['Last round',C.last_round],['Market size',M.tam,'usd']])}
+    ${P.h('Key findings')}${P.l((AV&&AV.key_findings)||S0().key_findings,4)}
     <div class="pg2"><div>${P.h('What it does')}${P.l(S0().what_it_does,3)}</div><div>${P.h('Traction')}${P.l(S0().traction,3)}</div></div>
     ${P.h('Recent news')}<ul>${(C.recent_news||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,4).map(n=>`<li><span class="pm">${esc(n.date||'')}</span> ${esc(n.headline||'')}</li>`).join('')}</ul>`; },
   founders(){ const ppl=[...(C.founders||[]),...(C.key_people||[])].slice(0,6), IQ=(CT.investor_quality||[]).slice(0,5);

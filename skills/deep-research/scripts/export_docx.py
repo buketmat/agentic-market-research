@@ -12,7 +12,7 @@ import re
 import sys
 import zipfile
 
-ACCENT, MUTED, INK, RED, AMBER, GREEN = "8A6410", "68625A", "16140F", "B3261E", "9A5C06", "1D7A46"
+ACCENT, MUTED, INK, RED, AMBER, GREEN = "9A7A2C", "6D6A63", "1B1B19", "B3261E", "9A5C06", "9A7A2C"
 STATUS = {"verified": "●", "single_source": "◐", "estimate": "○", "conflict": "◆"}
 LENS = {"vc": "Investor Lens", "vendor": "Supplier check", "startup": "Startup playbook", "customer": "Buyer's guide"}
 
