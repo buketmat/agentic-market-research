@@ -1,0 +1,1340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VC Research Dossier",
+  "version": "1.4.0",
+  "description": "Single source of truth for every field in a company dossier. Every leaf fact uses the Fact wrapper so it carries its own source, date and confidence.",
+  "$defs": {
+    "Fact": {
+      "type": "object",
+      "required": [
+        "value",
+        "status"
+      ],
+      "properties": {
+        "value": {
+          "description": "The fact itself. null when status is not_found."
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "single_source",
+            "estimate",
+            "conflict",
+            "not_found"
+          ],
+          "description": "verified = 2+ independent sources agree (or 1 Tier-1 source for self-reported facts like offices). single_source = one Tier-2/3 source. estimate = derived or modelled by us; method required. conflict = sources disagree; list all in alternatives. not_found = searched, nothing credible."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          }
+        },
+        "as_of": {
+          "type": "string",
+          "description": "Date the fact was true (YYYY-MM or YYYY-MM-DD), not the date we found it."
+        },
+        "method": {
+          "type": "string",
+          "description": "Required when status = estimate. How the number was derived."
+        },
+        "alternatives": {
+          "type": "array",
+          "description": "Required when status = conflict. Each competing value with its own source.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {},
+              "source": {
+                "$ref": "#/$defs/Source"
+              }
+            }
+          }
+        },
+        "stale": {
+          "type": "boolean",
+          "description": "true when as_of is more than 24 months before the research date."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "required": [
+        "url",
+        "tier"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "company_site",
+            "press_release",
+            "case_study",
+            "registry_filing",
+            "news",
+            "analyst_report",
+            "linkedin_public",
+            "database_public",
+            "database_paid",
+            "review_site",
+            "blog",
+            "podcast_video",
+            "other"
+          ]
+        },
+        "tier": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "published": {
+          "type": "string",
+          "description": "YYYY-MM-DD if known"
+        },
+        "accessed": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        }
+      }
+    },
+    "FundingRound": {
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "string",
+          "description": "Pre-seed, Seed, Series A, ..., Grant, Debt, Acquisition"
+        },
+        "date": {
+          "$ref": "#/$defs/Fact"
+        },
+        "amount_usd": {
+          "$ref": "#/$defs/Fact",
+          "description": "Number in USD. Keep original currency in note."
+        },
+        "lead_investors": {
+          "$ref": "#/$defs/Fact"
+        },
+        "other_investors": {
+          "$ref": "#/$defs/Fact"
+        },
+        "valuation_usd": {
+          "$ref": "#/$defs/Fact"
+        }
+      }
+    },
+    "Office": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "iso2": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "role": {
+          "enum": [
+            "hq",
+            "office",
+            "rnd",
+            "sales",
+            "registered_entity"
+          ]
+        },
+        "fact": {
+          "$ref": "#/$defs/Fact"
+        }
+      }
+    },
+    "Person": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "background": {
+          "type": "string",
+          "description": "Prior companies, exits, education in one line."
+        },
+        "linkedin_url": {
+          "type": "string"
+        },
+        "fact": {
+          "$ref": "#/$defs/Fact"
+        }
+      }
+    },
+    "Client": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "industry": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "evidence": {
+          "enum": [
+            "case_study",
+            "logo_on_site",
+            "press",
+            "testimonial",
+            "partner_listing",
+            "other"
+          ]
+        },
+        "use_case": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string",
+          "description": "Quantified result if the case study gives one."
+        },
+        "fact": {
+          "$ref": "#/$defs/Fact"
+        }
+      }
+    },
+    "Partnership": {
+      "type": "object",
+      "properties": {
+        "partner": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "technology",
+            "integration",
+            "channel_reseller",
+            "strategic",
+            "marketplace",
+            "co_marketing",
+            "investor_strategic"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "fact": {
+          "$ref": "#/$defs/Fact"
+        }
+      }
+    },
+    "CompanyProfile": {
+      "type": "object",
+      "description": "Used for the target company and (in shorter form) for every competitor.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "linkedin_url": {
+          "type": "string"
+        },
+        "one_liner": {
+          "$ref": "#/$defs/Fact"
+        },
+        "founded_year": {
+          "$ref": "#/$defs/Fact"
+        },
+        "founded_location": {
+          "$ref": "#/$defs/Fact",
+          "description": "City, Country where founded (may differ from current HQ)."
+        },
+        "hq": {
+          "$ref": "#/$defs/Fact"
+        },
+        "legal_entity": {
+          "$ref": "#/$defs/Fact"
+        },
+        "status": {
+          "$ref": "#/$defs/Fact",
+          "description": "private, public, acquired, shut down"
+        },
+        "total_funding_usd": {
+          "$ref": "#/$defs/Fact"
+        },
+        "last_round": {
+          "$ref": "#/$defs/Fact"
+        },
+        "funding_rounds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FundingRound"
+          }
+        },
+        "investors": {
+          "$ref": "#/$defs/Fact"
+        },
+        "headcount": {
+          "$ref": "#/$defs/Fact"
+        },
+        "headcount_trend": {
+          "$ref": "#/$defs/Fact",
+          "description": "e.g. +40% YoY, with method."
+        },
+        "core_proposition": {
+          "$ref": "#/$defs/Fact"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "fact": {
+                "$ref": "#/$defs/Fact"
+              }
+            }
+          }
+        },
+        "use_cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "fact": {
+                "$ref": "#/$defs/Fact"
+              }
+            }
+          }
+        },
+        "target_customer": {
+          "$ref": "#/$defs/Fact",
+          "description": "ICP: segment, company size, buyer persona."
+        },
+        "business_model": {
+          "$ref": "#/$defs/Fact"
+        },
+        "pricing": {
+          "$ref": "#/$defs/Fact",
+          "description": "Plans and list prices if public."
+        },
+        "sales_motion": {
+          "$ref": "#/$defs/Fact",
+          "description": "PLG, sales-led, partner-led, hybrid."
+        },
+        "top_clients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Client"
+          }
+        },
+        "markets_served": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "country_or_region": {
+                "type": "string"
+              },
+              "iso2": {
+                "type": "string"
+              },
+              "fact": {
+                "$ref": "#/$defs/Fact"
+              }
+            }
+          }
+        },
+        "offices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Office"
+          }
+        },
+        "founders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Person"
+          }
+        },
+        "key_people": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Person"
+          }
+        },
+        "partnerships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Partnership"
+          }
+        },
+        "traction_signals": {
+          "type": "object",
+          "properties": {
+            "web_traffic": {
+              "$ref": "#/$defs/Fact"
+            },
+            "app_downloads": {
+              "$ref": "#/$defs/Fact"
+            },
+            "reviews": {
+              "$ref": "#/$defs/Fact",
+              "description": "G2/Capterra/Trustpilot/App Store rating and count."
+            },
+            "open_roles": {
+              "$ref": "#/$defs/Fact",
+              "description": "Number and split by function."
+            },
+            "revenue": {
+              "$ref": "#/$defs/Fact",
+              "description": "Only if publicly reported or credibly estimated by press."
+            },
+            "customers_count": {
+              "$ref": "#/$defs/Fact"
+            }
+          }
+        },
+        "regulation_ip": {
+          "$ref": "#/$defs/Fact",
+          "description": "Licences, certifications (SOC 2, ISO 27001), patents, regulatory exposure."
+        },
+        "recent_news": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "headline": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "why_it_matters": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "red_flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "fact": {
+                "$ref": "#/$defs/Fact"
+              }
+            }
+          }
+        },
+        "logo_data": {
+          "type": "string",
+          "description": "Set by build_dossier.py: logo as a data: URI (fetched from the company website). Do not fill by hand."
+        }
+      }
+    },
+    "Competitor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "direct",
+            "indirect",
+            "substitute",
+            "incumbent_adjacent"
+          ]
+        },
+        "why_competitor": {
+          "type": "string",
+          "description": "One line: what overlap with the target."
+        },
+        "differentiation_vs_target": {
+          "type": "string"
+        },
+        "threat_level": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "position": {
+          "type": "object",
+          "description": "Coordinates for the 2x2 market map, 0-100 on each axis defined in market.positioning_axes.",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "profile": {
+          "$ref": "#/$defs/CompanyProfile"
+        }
+      }
+    },
+    "Trend": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "tailwind",
+            "headwind",
+            "change"
+          ]
+        },
+        "category": {
+          "enum": [
+            "technology",
+            "regulation",
+            "macro",
+            "customer_behaviour",
+            "capital_markets",
+            "competition",
+            "talent",
+            "geopolitics",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "impact_on_target": {
+          "type": "string"
+        },
+        "horizon": {
+          "enum": [
+            "now",
+            "1-2y",
+            "3-5y"
+          ]
+        },
+        "strength": {
+          "enum": [
+            "weak",
+            "moderate",
+            "strong"
+          ]
+        },
+        "fact": {
+          "$ref": "#/$defs/Fact"
+        },
+        "what_is_happening": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-2 bullets, 20 words max each, with numbers and dates."
+        },
+        "so_what": {
+          "type": "string",
+          "description": "One bullet, 25 words max: what this means for the target."
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "meta",
+    "company",
+    "market",
+    "competitors",
+    "analysis",
+    "sources"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "company_slug": {
+          "type": "string"
+        },
+        "research_date": {
+          "type": "string"
+        },
+        "skill_version": {
+          "type": "string"
+        },
+        "connectors_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requested_by_lens": {
+          "enum": [
+            "vc",
+            "venture_builder",
+            "both"
+          ]
+        },
+        "scope_notes": {
+          "type": "string",
+          "description": "Disambiguation and industry boundary decisions."
+        },
+        "quality": {
+          "type": "object",
+          "properties": {
+            "facts_total": {
+              "type": "integer"
+            },
+            "facts_sourced_pct": {
+              "type": "number"
+            },
+            "facts_verified_pct": {
+              "type": "number"
+            },
+            "conflicts": {
+              "type": "integer"
+            },
+            "stale": {
+              "type": "integer"
+            },
+            "not_found": {
+              "type": "integer"
+            }
+          }
+        },
+        "audience": {
+          "enum": [
+            "vc",
+            "vendor",
+            "startup",
+            "customer"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "company",
+            "topic"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "description": "Company name or topic question."
+        },
+        "objective": {
+          "type": "string"
+        },
+        "requester_context": {
+          "type": "string",
+          "description": "Who is asking and why, e.g. 'European bank choosing a fraud-detection vendor'."
+        },
+        "key_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "depth": {
+          "enum": [
+            "quick",
+            "standard",
+            "full"
+          ]
+        },
+        "unofficial": {
+          "type": "boolean"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sections this run covers; the template hides the rest."
+        }
+      }
+    },
+    "company": {
+      "$ref": "#/$defs/CompanyProfile"
+    },
+    "market": {
+      "type": "object",
+      "properties": {
+        "industry_definition": {
+          "$ref": "#/$defs/Fact"
+        },
+        "category_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What analysts and buyers call this category."
+        },
+        "value_chain": {
+          "type": "string",
+          "description": "Where the target sits in the value chain."
+        },
+        "tam": {
+          "$ref": "#/$defs/Fact"
+        },
+        "sam": {
+          "$ref": "#/$defs/Fact"
+        },
+        "som": {
+          "$ref": "#/$defs/Fact"
+        },
+        "third_party_estimates": {
+          "type": "array",
+          "description": "Every published market size found, side by side, so the spread is visible.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "publisher": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer"
+              },
+              "size_usd": {
+                "type": "number"
+              },
+              "forecast_year": {
+                "type": "integer"
+              },
+              "forecast_usd": {
+                "type": "number"
+              },
+              "cagr_pct": {
+                "type": "number"
+              },
+              "definition_used": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "bottom_up_model": {
+          "type": "string",
+          "description": "Number of potential buyers x ACV, with each input sourced."
+        },
+        "growth_rate": {
+          "$ref": "#/$defs/Fact"
+        },
+        "positioning_axes": {
+          "type": "object",
+          "properties": {
+            "x_label": {
+              "type": "string"
+            },
+            "x_low": {
+              "type": "string"
+            },
+            "x_high": {
+              "type": "string"
+            },
+            "y_label": {
+              "type": "string"
+            },
+            "y_low": {
+              "type": "string"
+            },
+            "y_high": {
+              "type": "string"
+            }
+          }
+        },
+        "target_position": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "trends": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Trend"
+          }
+        },
+        "regulation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Fact"
+          }
+        },
+        "comparable_deals": {
+          "type": "array",
+          "description": "M&A, IPOs and big rounds in the space.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "acquirer_or_investor": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "acquisition",
+                  "ipo",
+                  "funding",
+                  "merger"
+                ]
+              },
+              "value_usd": {
+                "type": "number"
+              },
+              "multiple": {
+                "type": "string"
+              },
+              "fact": {
+                "$ref": "#/$defs/Fact"
+              }
+            }
+          }
+        },
+        "likely_acquirers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "bottom_up_steps": {
+          "type": "array",
+          "description": "Bottom-up market model as ordered steps. Last step has result:true.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "basis": {
+                "type": "string"
+              },
+              "source_url": {
+                "type": "string"
+              },
+              "result": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "competitors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Competitor"
+      }
+    },
+    "feature_matrix": {
+      "type": "object",
+      "description": "Rows = capabilities, columns = target + top competitors. Cell values: yes, partial, no, unknown.",
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          }
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "description": "Synthesis of the sourced facts above, organised for the audience. Neutral and evidence-based: no opinions, verdicts, ratings or scores.",
+      "properties": {
+        "executive_summary": {
+          "type": "string",
+          "description": "Legacy: one-paragraph summary. Prefer summary."
+        },
+        "positioning_statement": {
+          "type": "string"
+        },
+        "swot": {
+          "type": "object",
+          "properties": {
+            "strengths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "weaknesses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "opportunities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "threats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "why_now": {
+          "type": "string"
+        },
+        "white_spaces": {
+          "type": "array",
+          "description": "For venture builders: gaps no one fills well.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "gap": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "who_could_win": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "investment_thesis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Evidence in favour (sourced facts)."
+        },
+        "key_risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "risk": {
+                "type": "string"
+              },
+              "mitigant": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Evidence against and risks found in sources."
+        },
+        "diligence_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Questions to ask the founders that public data cannot answer."
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What we could not find and where it might be."
+        },
+        "summary": {
+          "type": "object",
+          "description": "Executive summary as short bullets grouped by area. Each bullet 25 words max. Replaces the old executive_summary paragraph.",
+          "properties": {
+            "what_it_does": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "traction": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "market": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "competition": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "key_findings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "positioning_points": {
+          "type": "object",
+          "description": "Positioning as 4 short lines, each 15 words max.",
+          "properties": {
+            "for_whom": {
+              "type": "string"
+            },
+            "their_need": {
+              "type": "string"
+            },
+            "what_it_offers": {
+              "type": "string"
+            },
+            "unlike": {
+              "type": "string"
+            },
+            "proof": {
+              "type": "string"
+            }
+          }
+        },
+        "answers": {
+          "type": "array",
+          "description": "One entry per key question, in the user's order. Shown first everywhere.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string"
+              },
+              "answer": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "based_on": {
+                "type": "array"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Source"
+                }
+              }
+            }
+          }
+        },
+        "audience_view": {
+          "type": "object",
+          "description": "The audience-specific conclusion. Sections per audiences.md.",
+          "properties": {
+            "audience": {
+              "type": "string"
+            },
+            "headline_question": {
+              "type": "string"
+            },
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "bullets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "shortlist": {
+              "type": "array",
+              "description": "Topic or customer mode: providers that match the requester's stated criteria (factual match, not a recommendation).",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "why": {
+                    "type": "string"
+                  },
+                  "watch_out": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "questions_title": {
+              "type": "string",
+              "description": "e.g. 'Questions for the founders', 'Questions for the vendor', 'Hypotheses to test', 'Questions for the demo'"
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "key_findings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "3-5 sourced facts that bear most on the objective. No verdict or recommendation."
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Deduplicated list of every source cited anywhere.",
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
+    },
+    "verification_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field_path": {
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "confirmed",
+              "downgraded",
+              "conflict_flagged",
+              "corrected",
+              "marked_stale",
+              "removed"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "description": "Topic mode only. Written by topic-explainer.",
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/Fact"
+        },
+        "also_called": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "how_it_works": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "used_when": {
+                "type": "string"
+              },
+              "fact": {
+                "$ref": "#/$defs/Fact"
+              }
+            }
+          }
+        },
+        "pricing_mechanics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "fact": {
+                "$ref": "#/$defs/Fact"
+              }
+            }
+          }
+        },
+        "pros": {
+          "type": "array"
+        },
+        "cons": {
+          "type": "array"
+        },
+        "fits_when": {
+          "type": "array"
+        },
+        "avoid_when": {
+          "type": "array"
+        },
+        "benchmarks": {
+          "type": "array"
+        },
+        "how_big_companies_buy": {
+          "type": "array"
+        },
+        "regulation": {
+          "type": "array"
+        },
+        "questions_for_providers": {
+          "type": "array"
+        }
+      }
+    },
+    "social": {
+      "type": "object",
+      "description": "Unofficial research (opt-in). Written by social-listener. Shown in its own tab with a 'not verified' warning.",
+      "properties": {
+        "overall_sentiment": {
+          "enum": [
+            "positive",
+            "mixed",
+            "negative"
+          ]
+        },
+        "summary": {
+          "type": "array"
+        },
+        "sources_covered": {
+          "type": "array"
+        },
+        "ratings": {
+          "type": "array"
+        },
+        "themes": {
+          "type": "array"
+        },
+        "signals_to_check": {
+          "type": "array"
+        },
+        "notable_voices": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

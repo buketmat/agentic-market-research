@@ -30,7 +30,7 @@ Then restart Claude Code (or run `/reload-plugins`).
 | Command | What you get | Status |
 |---|---|---|
 | `/company-research:brief <company>` | A short, sourced snapshot in about 20 seconds | Available |
-| `/company-research:deep-dive <company>` | A full, in-depth company research report | Coming soon |
+| `/company-research:deep-research <company>` | A full, sourced dossier (competition, funding and cap table, traction and more) as an interactive report plus a PDF brief, in about 5 minutes | Available |
 
 ```
 /company-research:brief Profound
@@ -41,7 +41,55 @@ Or just ask: *"Give me a brief on Revolut."*
 
 The report is saved in a `company-briefs/<company>-<date>/` folder inside the folder you're working in, and opens in your browser. See finished examples in [`examples/`](examples/): Revolut (late-stage private), Profound (fast-growing AI startup), Linear (startup, no red flags) and Bolt (startup with red flags).
 
-## What's in the report
+## Deep research
+
+```
+/company-research:deep-research Peec AI
+/company-research:deep-research Pismo for a supplier check
+/company-research:deep-research linear.app as a buyer: how does pricing compare with Jira?
+```
+
+A full, sourced dossier in **about 5 minutes**. No questions asked: type a company and it runs. The brief is written for an investor unless you say otherwise ("for a supplier check", "as a buyer", "we're building a competitor"). Any questions you add are answered first.
+
+**What it covers**
+
+| Area | In detail |
+|---|---|
+| **Competition** | Direct, indirect, substitutes and incumbents who might move in; a positioning map and a feature comparison; why the company wins (switching costs, data or network effects, distribution, price); and what Google, Microsoft or the category leader already offer or have announced, i.e. what happens if they copy it |
+| **Funding and cap table** | Every round with amount, valuation and lead investors; investor quality (top-tier funds, notable angels); founder ownership and shareholder filings; liquidation preferences, ratchets and other terms; whether the valuation is in line with similar deals |
+| **Traction** | Revenue (ARR or MRR, growth, recurring vs one-off); retention (net revenue retention, churn, cohorts); engagement (DAU/MAU, usage); customers, case studies and concentration (any client above 20% of revenue); pipeline and sales-cycle length |
+| **Also** | Identity, team, product and pricing, market size (published estimates and a bottom-up model), industry forces, regulation, comparable deals and likely acquirers, clients and partners, recent news, red flags, and what people say online (in its own tab, marked unofficial) |
+
+Many of these numbers are private (retention, cohorts, cap table, terms). When there is no public source, the report says "Not found" and says where to get it, e.g. "ask for monthly cohort retention". It never guesses.
+
+**How it works**
+
+```
+company ──► 11 research agents in parallel ──► merge ──► verifier + analyst in parallel ──► report + PDF
+  dr-profiler     identity, team, headcount, offices       dr-market       market size, trends, regulation
+  dr-funding      rounds, investors, cap table, valuation  dr-deals        comparable deals, likely acquirers
+  dr-product      product, pricing, public signals         dr-competitors  competitors, positioning map, feature matrix
+  dr-traction     revenue, retention, engagement, sales    dr-moat         why it wins, copy risk from giants
+  dr-news         news and red-flag sweep                  dr-ecosystem    clients, case studies, partnerships
+  dr-social       what people say (unofficial)
+```
+
+- **Built for speed:** each agent owns a narrow set of fields, sends its searches and page fetches in one parallel round (a second round only to fill gaps), and writes a small file once. Agents run on Claude Sonnet.
+- **Every fact carries a status:** verified (two independent sources, or one official source), single source, estimate (with its method), conflict (both values shown) or not found.
+- **Every link is checked:** before the report is built, each cited URL is opened. Dead links are removed, and a fact whose only source is dead is shown as "Not found" rather than kept on a broken link. Every tab lists its own sources, numbered to match the text.
+- **The verifier tries to disprove the key facts** with fresh searches (funding, valuation, revenue, headcount, market size, top clients and competitors) and sweeps the last 90 days of news, while the **analyst** writes the answers, findings and questions from the facts only: no verdicts, ratings or recommendations.
+
+**What you get** (in `company-deep-research/<company>-<date>/`)
+
+| File | What it is |
+|---|---|
+| `<Company>-Deep-Research-<date>.html` | The interactive report, in ten tabs: **Overview** (key findings, summary, key figures, map, news), with a **Send this report** bar (email, Slack or Teams, WhatsApp, share menu), icon tabs and *On this page* jump links on every tab · **Founders** (team, identity, funding rounds, investors and cap table, valuation check) · **Market** (size, regulation, deals, acquirers) · **Product** (proposition, features, pricing, business model) · **Clients & Partners** · **Competition** (map, competitors, why it wins, what if a giant copies it, feature comparison) · **Industry** · **Investor Lens** (your questions answered, traction, potential, flags, risks, possible questions, industry dynamics) · **Socials** (what people say, unofficial) · **Sources**. Light and dark modes, phone layout. Default look: Midnight Gold (black header, gold lettering); other looks via `?look=` on the report address or `meta.look`: champagne, navy, editorial, charcoal, violet, gold-navy, gold-black, gold-burgundy, rose-gold, platinum, mono-luxe. |
+| `<Company>-Deep-Research-<date>.pdf` and `.docx` | The report to download, as a PDF and an editable Word file: one A4 page per tab with its key content, each page ending with its numbered, clickable sources, and a full source list at the end. |
+| `dossier.json` and `raw/` | All the data and each agent's output, so you can rebuild or reuse it. |
+
+A deep research uses many more web searches than a brief (often 80 to 100), so it uses more of your plan.
+
+## What's in the brief
 
 Short on purpose: tiles and one-line points, not paragraphs.
 
@@ -90,7 +138,7 @@ The report uses a clean layout with soft colours: one tinted band for the key fi
 
 ## Good to know
 
-- A run uses about 11 web searches and 4 small agents.
+- A brief uses about 11 web searches and 4 small agents. A deep research uses many more (see above).
 - The report shows site icons from Google's public favicon service, so opening it loads those small images from Google.
 - Small private companies often have gaps, and the report shows them as "Not found".
 - Facts are gathered by AI. Check anything important at the source before you rely on it. The report is evidence, not advice.
