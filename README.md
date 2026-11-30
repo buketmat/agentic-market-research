@@ -55,7 +55,7 @@ A full, sourced dossier in **about 5 minutes**. No questions asked: type a compa
 
 | Area | In detail |
 |---|---|
-| **Competition** | Direct, indirect, substitutes and incumbents who might move in; a positioning map and a feature comparison; why the company wins (switching costs, data or network effects, distribution, price); and what Google, Microsoft or the category leader already offer or have announced, i.e. what happens if they copy it |
+| **Competition** | Direct, indirect, substitutes and incumbents who might move in; a positioning map and a feature comparison; why the company wins (switching costs, data or network effects, distribution, price); and what the category leader or larger players reaching the same buyers already offer or have announced, i.e. what happens if they copy it |
 | **Funding and cap table** | Every round with amount, valuation and lead investors; investor quality (top-tier funds, notable angels); founder ownership and shareholder filings; liquidation preferences, ratchets and other terms; whether the valuation is in line with similar deals |
 | **Traction** | Revenue (ARR or MRR, growth, recurring vs one-off); retention (net revenue retention, churn, cohorts); engagement (DAU/MAU, usage); customers, case studies and concentration (any client above 20% of revenue); pipeline and sales-cycle length |
 | **Also** | Identity, team, product and pricing, market size (published estimates and a bottom-up model), industry forces, regulation, comparable deals and likely acquirers, clients and partners, recent news, red flags, and what people say online (in its own tab, marked unofficial) |

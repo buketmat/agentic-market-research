@@ -1,6 +1,6 @@
 ---
 name: dr-moat
-description: Deep research agent: why the company wins and how exposed it is (sourced evidence of differentiation, switching costs, data or network effects, distribution and cost advantages; and what Google, Microsoft, the category leader and other large platforms already offer or have announced, i.e. what happens if they copy it). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: why the company wins and how exposed it is (sourced evidence of differentiation, switching costs, data or network effects, distribution and cost advantages; and what the category leader and the larger players that reach the same buyers already offer or have announced, i.e. what happens if they copy it). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low
@@ -21,18 +21,18 @@ Company name, domain, research date, audience (`vc`, `vendor`, `startup` or `cus
 **Round 1 searches** (replace <name> and <domain>):
 1. `"<name>" why customers choose OR "switched from" OR "chose" OR differentiation`
 2. `"<name>" vs <the category leader>` (first find the leader: `<category> market leader` — work out <category> from what the company sells)
-3. `Google <category> launch OR feature OR announces 2026`
-4. `Microsoft <category> launch OR feature OR Copilot 2026`
+3. `<category> largest companies OR incumbents OR "big tech" entering` (find the 3–4 larger players that sell to the same buyers: incumbents, networks, big platforms in this industry)
+4. `<larger player> <category> launch OR feature OR announces 2026` (for the 1–2 most relevant larger players)
 5. `<category> leader launches OR adds <the company's core feature>`
 6. `"<name>" integrations OR "data" OR network effects OR lock-in OR switching cost`
 7. `<category> commoditized OR "built in" OR bundled free`
-8. `"<name>" OpenAI OR Google OR API OR "relies on" OR "built on" OR scraping OR "terms of service"`
+8. `"<name>" "relies on" OR "built on" OR "partners with" OR API OR "terms of service"`
 
 ## What to cover
 - **Why it wins:** 3–5 sourced points, each tagged `type` (`product|price|speed|distribution|data|network|switching_cost|brand|team`): e.g. a capability rivals lack, a price gap, faster shipping, integrations that create switching costs, proprietary data that improves with use, a distribution channel.
-- **Copy risk:** for Google, Microsoft, the category leader, and 1–2 other large platforms that reach the same buyers: what they already offer or have announced in this space (with date), how close it is to the company's core product (`same|partial|adjacent|none_found`), and one factual line on what it would mean (e.g. "bundled free for 200M Workspace users").
+- **Copy risk:** for the category leader and the 2–4 larger players that actually reach the same buyers in this industry (e.g. card networks and banks for a payments company, Salesforce for a CRM, Google or Microsoft only when they sell in this category): what they already offer or have announced in this space (with date), how close it is to the company's core product (`same|partial|adjacent|none_found`), and one factual line on what it would mean (e.g. "bundled free for 200M Workspace users").
 - **Switching costs** and **network or data effects:** one fact each (or `not_found`).
-- **Platform dependence:** 1–4 outside platforms the product relies on (e.g. OpenAI, Google, Perplexity APIs or answer pages, app stores, a cloud or data provider): how it uses each, and any dated change in their rules, pricing or access that has affected or could affect it (e.g. API price change, scraping block, terms update). Facts only; `not_found` if nothing is published.
+- **Platform dependence:** 1–4 outside platforms the product relies on (e.g. card networks, banking partners, app stores, AI model providers, a cloud or data provider, whichever apply): how it uses each, and any dated change in their rules, pricing or access that has affected or could affect it (e.g. API price change, scraping block, terms update). Facts only; `not_found` if nothing is published.
 
 ## Facts and sources (required)
 Every fact uses this wrapper:
@@ -61,7 +61,7 @@ Shape of your file:
 {"agent": "dr-moat", "competition": {
   "category_leader": "",
   "why_it_wins": [{"point": "", "type": "product", "fact": FACT}],
-  "copy_risk": [{"player": "Google", "what_they_have": "", "date": "YYYY-MM", "overlap": "same|partial|adjacent|none_found", "implication": "", "fact": FACT}],
+  "copy_risk": [{"player": "<larger player>", "what_they_have": "", "date": "YYYY-MM", "overlap": "same|partial|adjacent|none_found", "implication": "", "fact": FACT}],
   "switching_costs": FACT, "network_effects": FACT,
   "platform_dependence": [{"platform": "", "how_used": "", "rule_or_access_change": "", "date": "YYYY-MM", "fact": FACT}]
 }}

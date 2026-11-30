@@ -593,6 +593,7 @@ html[data-look="band"] header.top .sbtn{color:#e2c16f!important}
 
 /* Option C */
 .kagrid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.kagrid.solo{grid-template-columns:1fr}
 .kah{display:flex;justify-content:space-between;align-items:baseline;font:700 12.5px var(--f-body);text-transform:uppercase;letter-spacing:.09em;padding-bottom:8px;border-bottom:1px solid var(--fg)}
 .kah em{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12.5px}
 .kafact{display:grid;grid-template-columns:16px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -817,7 +818,7 @@ const VIEWS = TOPIC ? [
   ['overview','Overview'],['topic','The topic'],['market','Market'],['competitors','Providers'],['ecosystem','Adopters & case studies'],
   ['trends','Industry'],['analysis',AUD.tab],['social','What people say'],['sources','Sources']
 ] : [
-  ['overview','Overview'],['founders','Founders'],['funding','Funding'],['market','Market'],['product','Product'],['clients','Clients & Partners'],['competition','Competition'],
+  ['overview','Overview'],['founders','Founders'],['product','Product'],['funding','Funding'],['market','Market'],['clients','Clients & Partners'],['competition','Competition'],
   ['trends','Industry'],['lens',META.audience==='vc'||!META.audience?'Investor Lens':AUD.tab],['social','Socials'],['sources','Sources']
 ].filter(([id])=>id==='overview'||has[id]);
 const ICON={overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -944,7 +945,7 @@ function vSocial(){
 
 function audienceBlock(){
   if(!AV) return '';
-  return `${(AV.key_findings||[]).length?`<div class="verdict"><div class="eyebrow">${esc(AV.headline_question||'Key findings')}</div><h3>Key findings</h3><ul class="bul">${AV.key_findings.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+  return `${(AV.key_findings||[]).length?`<div class="verdict"><div class="eyebrow">${esc((/big win for (a|our) fund/i.test(AV.headline_question||'')?'':AV.headline_question)||'Key findings')}</div><h3>Key findings</h3><ul class="bul">${AV.key_findings.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
     ${(AV.shortlist||[]).length?`<div class="block"><h2>Providers matching your criteria</h2><div class="tscroll"><table><thead><tr><th>Provider</th><th>Why</th><th>Watch out for</th></tr></thead><tbody>${AV.shortlist.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td style="min-width:240px">${esc(s.why||'')}</td><td style="min-width:200px" class="muted">${esc(s.watch_out||'')}</td></tr>`).join('')}</tbody></table></div></div>`:''}
     ${(AV.sections||[]).length?`<div class="sumgrid">${AV.sections.map(s=>`<div class="sumcard"><h3>${esc(s.title)}</h3><ul class="bul">${(s.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
     ${(AV.questions||[]).length?`<div class="card block"><h3>${esc(AV.questions_title||'Questions to ask')}</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px">${AV.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`:''}`;
@@ -983,7 +984,7 @@ function capTableBlock(){
       ${IQ.length?`<div class="tscroll"><table><thead><tr><th>Investor</th><th>Type</th><th>Quality</th><th>Rounds</th><th>Why it matters</th></tr></thead><tbody>
       ${IQ.map(i=>`<tr><td><b>${esc(i.name||'')}</b>${refs(i.fact)}</td><td>${esc((i.type||'').replace(/_/g,' '))}</td><td>${pill((TIER[i.tier]||TIER.other)[0],(TIER[i.tier]||TIER.other)[1])}</td><td class="muted">${esc((i.rounds||[]).join(', '))}</td><td style="min-width:240px">${esc(i.signal||'')}</td></tr>`).join('')}
       </tbody></table></div>`:''}
-      ${knowAsk([['Total raised',C.total_funding_usd,'usd'],['Last round',C.last_round],['Latest valuation',VCHK.latest_valuation_usd,'valuation_usd'],['Implied multiple',VCHK.implied_multiple],['Founders own',CT.founder_ownership],['Option pool',CT.option_pool],['Other ownership',CT.ownership_notes],['Preferences, ratchets, SAFEs',CT.terms],['Debt',CT.debt]],'Cap table: what we know / what to ask')}
+      ${knowAsk([['Total raised',C.total_funding_usd,'usd'],['Last round',C.last_round],['Latest valuation',VCHK.latest_valuation_usd,'valuation_usd'],['Implied multiple',VCHK.implied_multiple],['Founders own',CT.founder_ownership],['Option pool',CT.option_pool],['Other ownership',CT.ownership_notes],['Preferences, ratchets, SAFEs',CT.terms],['Debt',CT.debt]],'Cap table',true)}
       <div class="card block"><h3>Is the valuation in line with similar deals?</h3>${dl([['Latest valuation',VCHK.latest_valuation_usd,'valuation_usd'],['Implied multiple',VCHK.implied_multiple]])}
       ${P.length?`<div class="tscroll"><table><thead><tr><th>Peer</th><th>Date</th><th>Round</th><th>Valuation</th><th>Revenue</th><th>Multiple</th></tr></thead><tbody>
       ${P.map(x=>`<tr><td><b>${esc(x.company||'')}</b>${refs(x.fact)}</td><td class="n">${esc(x.date||'')}</td><td>${esc(x.round||'')}</td><td class="n">${x.valuation_usd?fmtUSD(x.valuation_usd):'—'}</td><td class="n">${x.revenue_usd?fmtUSD(x.revenue_usd):'—'}</td><td>${esc(x.multiple||'—')}</td></tr>`).join('')}
@@ -1041,19 +1042,19 @@ function timelineBlock(){
   return `<div class="block"><h2>Company timeline</h2><div class="tl">${ev.map(e=>`<div class="tev${e.big?' big':''}${e.tag==='r'?' soft':''}"><span class="dt">${lab(e.d)}</span><span class="what">${e.what}<span class="ttag ${TAG[e.tag][1]}">${TAG[e.tag][0]}</span></span><span class="num">${e.num}</span></div>`).join('')}</div></div>`; }
 
 /* ---------- Option C: what we know / what to ask ---------- */
-function knowAsk(fields, title){
+function knowAsk(fields, title, noAsk){
   const found=[], gaps=[];
-  fields.forEach(([label,f,key])=>{ if(!f||!isFact(f)) return; if(f.status==='not_found'||f.value==null) gaps.push([label,f]); else found.push([label,f,key]); });
+  fields.forEach(([label,f,key])=>{ if(!f||!isFact(f)) return; if(f.status==='not_found'||f.value==null){ if(!noAsk) gaps.push([label,f]); } else found.push([label,f,key]); });
   if(!found.length && !gaps.length) return '';
   const ask=(f)=>{ const n=String(f.note||'').replace(/\s+/g,' ').trim(); return n||'Ask the company'; };
   const copyTxt=gaps.map(([l,f])=>'- '+l+': '+ask(f)).join('\n');
-  return `<div class="block ka"><h2>${esc(title||'What we know / what to ask')}</h2><div class="kagrid">
+  return `<div class="block ka"><h2>${esc(title||'What we know / what to ask')}</h2><div class="kagrid${noAsk?' solo':''}">
     <div class="kacol"><div class="kah"><span>What we know</span><em>${found.length} facts</em></div>
       ${found.length?found.map(([l,f,key])=>{ const H=headline(f,key); return `<div class="kafact" title="${esc(H.full)}"><span class="kadot">${badge(f)||'<span class="sd">·</span>'}</span><span class="kal">${esc(l)}</span><span class="kav">${esc(H.h)}${f.as_of?` <span class="muted">· ${esc(String(f.as_of).slice(0,7))}</span>`:''}${refs(f)}</span></div>`; }).join(''):'<p class="muted">Nothing confirmed yet.</p>'}
     </div>
-    <div class="kacol"><div class="kah"><span>What to ask</span><em>${gaps.length} gaps</em></div>
+    ${noAsk?'':`<div class="kacol"><div class="kah"><span>What to ask</span><em>${gaps.length} gaps</em></div>
       ${gaps.length?gaps.map(([l,f])=>`<div class="kaask"><span class="kabox"></span><span><b>${esc(l)}</b><span class="muted">${esc(ask(f))}</span></span></div>`).join('')+`<a href="#" class="kacopy" data-copy="${esc(copyTxt)}">Copy as request list →</a><span class="kanote" aria-live="polite"></span>`:'<p class="muted">Nothing missing for this part.</p>'}
-    </div></div></div>`; }
+    </div>`}</div></div>`; }
 document.addEventListener('click',async e=>{ const a=e.target.closest('[data-copy]'); if(!a) return; e.preventDefault();
   const n=a.parentNode.querySelector('.kanote'); try{ await navigator.clipboard.writeText((C.name||'')+': information request\n'+a.dataset.copy); if(n) n.textContent='Copied.'; }catch(_){ if(n) n.textContent='Copy failed.'; } setTimeout(()=>{ if(n) n.textContent=''; },3000); });
 function vTraction(){
@@ -1394,7 +1395,7 @@ function vOverviewAll(){
 }
 function vFounders(){
   return `<section class="view">
-    ${knowAsk([['Founded',C.founded_year],['Founded in',C.founded_location],['Headquarters',C.hq],['Legal entity',C.legal_entity],['Status',C.status],['Headcount',C.headcount],['Headcount trend',C.headcount_trend]],'Identity')}
+    ${knowAsk([['Founded',C.founded_year],['Founded in',C.founded_location],['Headquarters',C.hq],['Legal entity',C.legal_entity],['Status',C.status],['Headcount',C.headcount],['Headcount trend',C.headcount_trend]],'Identity',true)}
     <div class="grid2">
       <div class="block"><h2>Offices and markets</h2>${(C.offices||[]).length?`<div class="tscroll"><table><thead><tr><th>City</th><th>Country</th><th>Role</th></tr></thead><tbody>
         ${C.offices.map(o=>`<tr><td>${esc(o.city||'')}${refs(o.fact)}</td><td>${esc(o.country||'')}</td><td>${esc((o.role||'').replace(/_/g,' '))}</td></tr>`).join('')}</tbody></table></div>`:none()}
@@ -1432,7 +1433,7 @@ function vLens(){
   const tl=(xs,c)=>xs.length?`<ul class="clean">${xs.map(x=>`<li class="feat"><b style="color:${c}">${esc(x.title||'')}${refs(x.fact)}</b><span class="muted">${esc(x.so_what||'')}</span></li>`).join('')}</ul>`:none();
   return `<section class="view">
     ${answersBlock()}
-    ${AVx.headline_question?`<p class="lead">${esc(AVx.headline_question)}</p>`:''}
+    ${AVx.headline_question&&!/big win for (a|our) fund/i.test(AVx.headline_question)?`<p class="lead">${esc(AVx.headline_question)}</p>`:''}
     ${grp('Traction')}
     ${has.traction?inner(vTraction()):none('No traction data found.')}
     ${grp('Potential')}

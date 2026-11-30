@@ -304,6 +304,27 @@ def build(d, out):
                   r(cut(p.get("background") or "Not found", 120), size=15, color=MUTED)] for p in people],
                 [2300, 2200, 5500], ["Name", "Role", "Background"])
     # ---- Funding
+    tab("Product")
+    D.h("Core proposition")
+    D.para(fx(C.get("core_proposition"), size=SZ, note=False), after=80)
+    D.h("Business model")
+    D.rows([("Target customer", fx(C.get("target_customer"), size=16, note=False)), ("Business model", fx(C.get("business_model"), size=16, note=False)),
+            ("Pricing", fx(C.get("pricing"), size=16, note=False)), ("Sales motion", fx(C.get("sales_motion"), size=16, note=False)),
+            ("Regulation & IP", fx(C.get("regulation_ip"), size=16, note=False))], size=16)
+    if C.get("features"):
+        D.h("Features")
+        for f in C["features"][:7]:
+            D.bullet(r(f.get("name", "") + ": ", bold=True, size=16), r(cut(f.get("description", ""), 90), size=16), D.cite_list((f.get("fact") or {}).get("sources")))
+    if C.get("use_cases"):
+        D.h("Use cases")
+        for f in C["use_cases"][:4]:
+            D.bullet(r(f.get("name", "") + ": ", bold=True, size=16), r(cut(f.get("description", ""), 90), size=16))
+    ts = C.get("traction_signals") or {}
+    D.h("Public signals")
+    D.rows([("Reviews", fx(ts.get("reviews"), size=16, note=False)), ("Web traffic", fx(ts.get("web_traffic"), size=16, note=False)),
+            ("Open roles", fx(ts.get("open_roles"), size=16, note=False))], size=16)
+
+    # ---- Clients & Partners
     tab("Funding")
     D.h("Funding rounds")
     D.rows([("Total raised", fx(C.get("total_funding_usd"), True, SZ)), ("Last round", fx(C.get("last_round"), size=SZ))], size=SZ)
@@ -346,27 +367,6 @@ def build(d, out):
         lst([a.get("name", "") + ": " + cut(a.get("rationale", ""), 100) for a in M["likely_acquirers"]], 4, 16)
 
     # ---- Product
-    tab("Product")
-    D.h("Core proposition")
-    D.para(fx(C.get("core_proposition"), size=SZ, note=False), after=80)
-    D.h("Business model")
-    D.rows([("Target customer", fx(C.get("target_customer"), size=16, note=False)), ("Business model", fx(C.get("business_model"), size=16, note=False)),
-            ("Pricing", fx(C.get("pricing"), size=16, note=False)), ("Sales motion", fx(C.get("sales_motion"), size=16, note=False)),
-            ("Regulation & IP", fx(C.get("regulation_ip"), size=16, note=False))], size=16)
-    if C.get("features"):
-        D.h("Features")
-        for f in C["features"][:7]:
-            D.bullet(r(f.get("name", "") + ": ", bold=True, size=16), r(cut(f.get("description", ""), 90), size=16), D.cite_list((f.get("fact") or {}).get("sources")))
-    if C.get("use_cases"):
-        D.h("Use cases")
-        for f in C["use_cases"][:4]:
-            D.bullet(r(f.get("name", "") + ": ", bold=True, size=16), r(cut(f.get("description", ""), 90), size=16))
-    ts = C.get("traction_signals") or {}
-    D.h("Public signals")
-    D.rows([("Reviews", fx(ts.get("reviews"), size=16, note=False)), ("Web traffic", fx(ts.get("web_traffic"), size=16, note=False)),
-            ("Open roles", fx(ts.get("open_roles"), size=16, note=False))], size=16)
-
-    # ---- Clients & Partners
     tab("Clients & Partners")
     if C.get("top_clients"):
         D.h("Top clients")
