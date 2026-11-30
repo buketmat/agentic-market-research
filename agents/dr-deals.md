@@ -1,6 +1,6 @@
 ---
 name: dr-deals
-description: Deep research agent: deals in the company's category (acquisitions, IPOs and the largest funding rounds of the last 3 years, with values and multiples where reported) and likely acquirers. Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: deals in the company's category (acquisitions, IPOs and the largest funding rounds of the last 3 years, with values and multiples where reported) and likely acquirers. Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

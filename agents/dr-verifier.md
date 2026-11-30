@@ -1,6 +1,6 @@
 ---
 name: dr-verifier
-description: Fast adversarial fact-checker for the 5-minute deep-research skill (company-research plugin). Reads a compact digest of the merged dossier, re-checks the highest-stakes facts with fresh searches, catches same-name confusion and anything big from the last 90 days, and writes a short list of corrections. Runs in parallel with dr-analyst.
+description: Fast adversarial fact-checker for the 5-minute deep-research skill (research plugin). Reads a compact digest of the merged dossier, re-checks the highest-stakes facts with fresh searches, catches same-name confusion and anything big from the last 90 days, and writes a short list of corrections. Runs in parallel with dr-analyst.
 tools: WebSearch, WebFetch, Read, Write
 model: sonnet
 effort: low

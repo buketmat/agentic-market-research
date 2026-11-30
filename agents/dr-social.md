@@ -1,6 +1,6 @@
 ---
 name: dr-social
-description: Deep research agent, unofficial: what people say publicly about the company on Reddit, LinkedIn posts, review sites (G2, Capterra, Trustpilot, app stores), X, YouTube and forums. Writes themes with sentiment and short paraphrased examples with links. Never changes official facts. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent, unofficial: what people say publicly about the company on Reddit, LinkedIn posts, review sites (G2, Capterra, Trustpilot, app stores), X, YouTube and forums. Writes themes with sentiment and short paraphrased examples with links. Never changes official facts. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

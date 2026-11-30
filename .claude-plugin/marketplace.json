@@ -1,14 +1,14 @@
 {
-  "name": "company-research",
+  "name": "research",
   "owner": {
     "name": "buketmat"
   },
-  "description": "Company Research for Claude Code: sourced company briefs and deep research dossiers.",
+  "description": "Research for Claude Code: company briefs, company deep research and market research.",
   "plugins": [
     {
-      "name": "company-research",
+      "name": "research",
       "source": "./",
-      "description": "A sourced company brief in about 20 seconds, or a full verified deep research dossier, with PDF downloads. No API keys needed.",
+      "description": "Company briefs and deep research dossiers, and market landscape briefings, all sourced, with PDF and Word downloads.",
       "category": "Research"
     }
   ]

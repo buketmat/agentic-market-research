@@ -1,6 +1,6 @@
 ---
 name: dr-profiler
-description: Deep research agent: who the company is (founded, HQ, legal entity and registry, status, founders and their backgrounds, key executives, headcount and trend, offices, markets served). Funding is covered by dr-funding. Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: who the company is (founded, HQ, legal entity and registry, status, founders and their backgrounds, key executives, headcount and trend, offices, markets served). Funding is covered by dr-funding. Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

@@ -1,6 +1,6 @@
 ---
 name: dr-competitors
-description: Deep research agent: the company's competitors (direct, indirect, substitute and incumbent-adjacent), a short sourced profile of each and a 2x2 positioning map. Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: the company's competitors (direct, indirect, substitute and incumbent-adjacent), a short sourced profile of each and a 2x2 positioning map. Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

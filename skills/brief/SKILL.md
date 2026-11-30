@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Brief company research: a short, sourced report on any company with its logo, red flags and PDF, Word and HTML downloads. Four fast agents search in parallel (the company itself, money, news, market and competitors); the report opens in the browser within seconds and fills in live as each agent finishes, complete in about 20 seconds. Use when the user types /company-research:brief, or asks for a company brief, or to research, profile, look up, vet or size up a company, startup, competitor, client or employer.
+description: Brief company research: a short, sourced report on any company with its logo, red flags and PDF, Word and HTML downloads. Four fast agents search in parallel (the company itself, money, news, market and competitors); the report opens in the browser within seconds and fills in live as each agent finishes, complete in about 20 seconds. Use when the user types /research:brief, or asks for a company brief, or to research, profile, look up, vet or size up a company, startup, competitor, client or employer.
 argument-hint: <company name or website>
 model: haiku
 effort: low
@@ -18,10 +18,10 @@ effort: low
 3. In **one message**, send all five calls together:
    - Bash with `run_in_background: true`: `python3 "S" run "D" "<Company name>" <YYYY-MM-DD> <domain>`
      It creates the folder, fetches the logo, opens a live report in the browser that fills in as each agent's file lands, then writes the final report, PDF and Word file by itself.
-   - Agent, `subagent_type: "company-research:cr-company"`
-   - Agent, `subagent_type: "company-research:cr-money"`
-   - Agent, `subagent_type: "company-research:cr-news"`
-   - Agent, `subagent_type: "company-research:cr-market"`
+   - Agent, `subagent_type: "research:cr-company"`
+   - Agent, `subagent_type: "research:cr-money"`
+   - Agent, `subagent_type: "research:cr-news"`
+   - Agent, `subagent_type: "research:cr-market"`
 
    The four agents run at the same time. Each agent prompt is just four lines: `Company: <name>`, `Domain: <domain>`, `Research date: <YYYY-MM-DD>`, `Output path: D/frag-<company|money|news|market>.json`.
 

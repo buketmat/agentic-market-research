@@ -1,6 +1,6 @@
 ---
 name: dr-news
-description: Deep research agent: recent news from the last 12 to 18 months and a red-flag sweep (layoffs, founder or executive exits, lawsuits, regulatory action, data breaches, down rounds, customer losses, cash trouble). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: recent news from the last 12 to 18 months and a red-flag sweep (layoffs, founder or executive exits, lawsuits, regulatory action, data breaches, down rounds, customer losses, cash trouble). Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

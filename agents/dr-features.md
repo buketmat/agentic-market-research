@@ -1,6 +1,6 @@
 ---
 name: dr-features
-description: Deep research agent: the feature comparison. Finds the company's 5 closest competitors, reads each one's own product, features or pricing page, and scores 8 to 10 capabilities buyers compare as yes, partial, no or unknown, with a source per company. Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: the feature comparison. Finds the company's 5 closest competitors, reads each one's own product, features or pricing page, and scores 8 to 10 capabilities buyers compare as yes, partial, no or unknown, with a source per company. Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

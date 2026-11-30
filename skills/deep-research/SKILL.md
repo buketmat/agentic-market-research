@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Deep company research in about 5 minutes: a full, sourced and fact-checked dossier on one company, as an interactive web report plus a PDF and a Word report (one page per tab, every source numbered and link-checked). Twelve research agents work in parallel (identity and team; funding, investors, cap table and valuation; product and pricing; traction such as revenue, growth, retention, engagement, concentration and sales cycle; news and red flags; market size and trends; deals; competitors with a positioning map; a feature comparison built from each rival's own pages; why it wins and what happens if the category leader or a larger player copies it; clients and partners; and what people say online), then a verifier re-checks the key facts while an analyst writes the answers and findings. No questions asked. Use when the user types /company-research:deep-research, or asks for deep, full or in-depth research, a dossier, due diligence, an investment memo, a supplier check or a buyer's assessment of a company. For a 20-second overview, use /company-research:brief instead.
+description: Deep company research in about 5 minutes: a full, sourced and fact-checked dossier on one company, as an interactive web report plus a PDF and a Word report (one page per tab, every source numbered and link-checked). Twelve research agents work in parallel (identity and team; funding, investors, cap table and valuation; product and pricing; traction such as revenue, growth, retention, engagement, concentration and sales cycle; news and red flags; market size and trends; deals; competitors with a positioning map; a feature comparison built from each rival's own pages; why it wins and what happens if the category leader or a larger player copies it; clients and partners; and what people say online), then a verifier re-checks the key facts while an analyst writes the answers and findings. No questions asked. Use when the user types /research:deep-research, or asks for deep, full or in-depth research, a dossier, due diligence, an investment memo, a supplier check or a buyer's assessment of a company. For a 20-second overview, use /research:brief instead.
 argument-hint: <company name or website> [for a VC | supplier check | startup | buyer] [questions]
 model: sonnet
 effort: low
@@ -26,26 +26,26 @@ Send all of these Agent calls in **one message**. Each prompt is the header from
 
 | subagent_type | file |
 |---|---|
-| `company-research:dr-profiler` | `profiler.json` |
-| `company-research:dr-funding` | `funding.json` |
-| `company-research:dr-product` | `product.json` |
-| `company-research:dr-traction` | `traction.json` |
-| `company-research:dr-news` | `news.json` |
-| `company-research:dr-market` | `market.json` |
-| `company-research:dr-deals` | `deals.json` |
-| `company-research:dr-competitors` | `competitors.json` |
-| `company-research:dr-features` | `features.json` |
-| `company-research:dr-moat` | `moat.json` |
-| `company-research:dr-ecosystem` | `ecosystem.json` |
-| `company-research:dr-social` | `social.json` (leave out if social listening is off) |
+| `research:dr-profiler` | `profiler.json` |
+| `research:dr-funding` | `funding.json` |
+| `research:dr-product` | `product.json` |
+| `research:dr-traction` | `traction.json` |
+| `research:dr-news` | `news.json` |
+| `research:dr-market` | `market.json` |
+| `research:dr-deals` | `deals.json` |
+| `research:dr-competitors` | `competitors.json` |
+| `research:dr-features` | `features.json` |
+| `research:dr-moat` | `moat.json` |
+| `research:dr-ecosystem` | `ecosystem.json` |
+| `research:dr-social` | `social.json` (leave out if social listening is off) |
 
 **Write no text while they work**, not even when one finishes. Do not re-run a failed agent; the report shows its part as missing.
 
 ## Step 3: Check and analyse (two agents in parallel)
 1. Run `python3 "S/merge_raw.py" "RUN"`. It writes `dossier.json` and `raw/digest.md`.
 2. In **one message**, send both:
-   - `company-research:dr-verifier`: header + `Digest: RUN/raw/digest.md` + `Output path: RUN/raw/verification.json`
-   - `company-research:dr-analyst`: header + `Digest: RUN/raw/digest.md` + `Output path: RUN/raw/analysis.json`
+   - `research:dr-verifier`: header + `Digest: RUN/raw/digest.md` + `Output path: RUN/raw/verification.json`
+   - `research:dr-analyst`: header + `Digest: RUN/raw/digest.md` + `Output path: RUN/raw/analysis.json`
 
 ## Step 4: Build (one Bash call)
 `python3 "S/merge_raw.py" "RUN" --skill-version 3.4.0 && python3 "S/build_dossier.py" "RUN" --open`

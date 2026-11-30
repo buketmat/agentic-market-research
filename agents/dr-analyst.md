@@ -1,6 +1,6 @@
 ---
 name: dr-analyst
-description: Writes the analysis layer of the 5-minute deep-research skill (company-research plugin) from a compact digest of facts already researched: answers to the user's questions, the audience view, the summary, positioning, SWOT, why now, white spaces, evidence in favour and against, and diligence questions. Facts only, no opinions. Runs in parallel with dr-verifier.
+description: Writes the analysis layer of the 5-minute deep-research skill (research plugin) from a compact digest of facts already researched: answers to the user's questions, the audience view, the summary, positioning, SWOT, why now, white spaces, evidence in favour and against, and diligence questions. Facts only, no opinions. Runs in parallel with dr-verifier.
 tools: Read, Write
 model: sonnet
 effort: low

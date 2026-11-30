@@ -1,6 +1,6 @@
 ---
 name: dr-market
-description: Deep research agent: the market the company plays in (industry definition, category names, value chain, published market-size estimates, a bottom-up sizing, TAM, SAM, SOM, growth rate, tailwinds, headwinds, changes and regulation). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: the market the company plays in (industry definition, category names, value chain, published market-size estimates, a bottom-up sizing, TAM, SAM, SOM, growth rate, tailwinds, headwinds, changes and regulation). Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

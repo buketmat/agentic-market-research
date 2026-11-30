@@ -1,6 +1,6 @@
 ---
 name: dr-moat
-description: Deep research agent: why the company wins and how exposed it is (sourced evidence of differentiation, switching costs, data or network effects, distribution and cost advantages; and what the category leader and the larger players that reach the same buyers already offer or have announced, i.e. what happens if they copy it). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: why the company wins and how exposed it is (sourced evidence of differentiation, switching costs, data or network effects, distribution and cost advantages; and what the category leader and the larger players that reach the same buyers already offer or have announced, i.e. what happens if they copy it). Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

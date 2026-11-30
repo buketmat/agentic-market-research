@@ -1,6 +1,6 @@
 ---
 name: dr-product
-description: Deep research agent: what the company sells (core proposition, features, use cases, target customer, business model, pricing, sales motion, public signals such as web traffic, reviews and open roles, and certifications). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: what the company sells (core proposition, features, use cases, target customer, business model, pricing, sales motion, public signals such as web traffic, reviews and open roles, and certifications). Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

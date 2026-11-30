@@ -1,6 +1,6 @@
 ---
 name: dr-traction
-description: Deep research agent: traction, the strongest evidence (revenue as ARR or MRR, growth rate, revenue quality; retention such as net revenue retention, churn and cohorts; engagement such as DAU/MAU and usage; customer count and concentration; pipeline and sales-cycle length). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: traction, the strongest evidence (revenue as ARR or MRR, growth rate, revenue quality; retention such as net revenue retention, churn and cohorts; engagement such as DAU/MAU and usage; customer count and concentration; pipeline and sales-cycle length). Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

@@ -1,6 +1,6 @@
 ---
 name: dr-funding
-description: Deep research agent: funding history and cap table (every round with amount, valuation and lead investors; investor quality such as top-tier funds and notable angels; founder ownership and shareholder filings; liquidation preferences, ratchets and other terms; and how the valuation compares with similar deals). Writes sourced JSON. Part of the 5-minute deep-research skill (company-research plugin); runs in parallel with the other dr- agents.
+description: Deep research agent: funding history and cap table (every round with amount, valuation and lead investors; investor quality such as top-tier funds and notable angels; founder ownership and shareholder filings; liquidation preferences, ratchets and other terms; and how the valuation compares with similar deals). Writes sourced JSON. Part of the 5-minute deep-research skill (research plugin); runs in parallel with the other dr- agents.
 tools: WebSearch, WebFetch, Write
 model: sonnet
 effort: low

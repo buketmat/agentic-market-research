@@ -1,4 +1,6 @@
-# Company Research for Claude Code
+# Research for Claude Code
+
+Three research tools in one plugin: `/research:brief` and `/research:deep-research` for companies, `/research:market-research` for markets. Market research can hand any player in its report to the company tools.
 
 **Type a company name. Get a sourced one-page brief in about 20 seconds. It is to the point, fast, visually appealing.**
 
@@ -7,7 +9,7 @@
 ![Example report: a brief on Revolut with key figures, key points, competitors and sources](examples/report-screenshot.png)
 
 ```
-/company-research:brief Revolut
+/research:brief Revolut
 ```
 
 What it does, the numbers, main competitors, recent news and red flags. Four fast AI agents search in parallel, and the report opens in your browser right away and fills in live, with PDF and Word downloads. See more finished examples in [`examples/`](examples/).
@@ -19,8 +21,8 @@ What it does, the numbers, main competitors, recent news and red flags. Four fas
 In Claude Code, run:
 
 ```
-/plugin marketplace add buketmat/claude-company-research
-/plugin install company-research@company-research
+/plugin marketplace add buketmat/claude-research
+/plugin install research@research
 ```
 
 Then restart Claude Code (or run `/reload-plugins`).
@@ -29,12 +31,12 @@ Then restart Claude Code (or run `/reload-plugins`).
 
 | Command | What you get | Status |
 |---|---|---|
-| `/company-research:brief <company>` | A short, sourced snapshot in about 20 seconds | Available |
-| `/company-research:deep-research <company>` | A full, sourced dossier (competition, funding and cap table, traction and more) as an interactive report plus a PDF brief, in about 5 minutes | Available |
+| `/research:brief <company>` | A short, sourced snapshot in about 20 seconds | Available |
+| `/research:deep-research <company>` | A full, sourced dossier (competition, funding and cap table, traction and more) as an interactive report plus a PDF brief, in about 5 minutes | Available |
 
 ```
-/company-research:brief Profound
-/company-research:brief linear.app
+/research:brief Profound
+/research:brief linear.app
 ```
 
 Or just ask: *"Give me a brief on Revolut."*
@@ -44,9 +46,9 @@ The report is saved in a `company-briefs/<company>-<date>/` folder inside the fo
 ## Deep research
 
 ```
-/company-research:deep-research Peec AI
-/company-research:deep-research Pismo for a supplier check
-/company-research:deep-research linear.app as a buyer: how does pricing compare with Jira?
+/research:deep-research Peec AI
+/research:deep-research Pismo for a supplier check
+/research:deep-research linear.app as a buyer: how does pricing compare with Jira?
 ```
 
 A full, sourced dossier in **about 5 minutes**. No questions asked: type a company and it runs. The brief is written for an investor unless you say otherwise ("for a supplier check", "as a buyer", "we're building a competitor"). Any questions you add are answered first.
@@ -88,6 +90,14 @@ company ──► 11 research agents in parallel ──► merge ──► verif
 | `dossier.json` and `raw/` | All the data and each agent's output, so you can rebuild or reuse it. |
 
 A deep research uses many more web searches than a brief (often 80 to 100), so it uses more of your plan.
+
+## /research:market-research
+A market landscape briefing in about 5 minutes: a 101 to a market you are new to. Ten agents research in parallel (size and growth, segments, buyers, leaders, new entrants, pricing, drivers and barriers, deals and gaps, feature comparison, news). A verifier re-checks the headline numbers while an analyst writes the 60-second intro, market map and glossary.
+
+```
+/research:market-research social listening
+/research:market-research AI search visibility in Europe
+```
 
 ## What's in the brief
 
