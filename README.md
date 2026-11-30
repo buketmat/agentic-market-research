@@ -19,7 +19,7 @@ What it does, the numbers, main competitors, recent news and red flags. Four fas
 In Claude Code, run:
 
 ```
-/plugin marketplace add buketmat/claude-company-research
+/plugin marketplace add buketmat/claude-market-research
 /plugin install company-research@company-research
 ```
 
