@@ -1,12 +1,12 @@
 {
   "name": "research",
-  "displayName": "Agentic Research",
+  "displayName": "Agentic Market Research",
   "version": "2.0.0",
   "description": "Company and market research inside Claude Code. /research:brief: a sourced company brief in about 20 seconds. /research:deep-research: a full, fact-checked company dossier in about 5 minutes. /research:market-research: a sourced 101 on any market in about 5 minutes (market map, players big and small, features, pricing, trends, news, size ranges, gaps). Web report, PDF and Word. No API keys needed.",
   "author": {
     "name": "buketmat"
   },
-  "repository": "https://github.com/buketmat/agentic-research",
+  "repository": "https://github.com/buketmat/agentic-market-research",
   "license": "MIT",
   "keywords": [
     "company-brief",

@@ -1,4 +1,4 @@
-# Agentic Research for Claude Code
+# Agentic Market Research for Claude Code
 
 Three research tools in one plugin: `/research:brief` and `/research:deep-research` for companies, `/research:market-research` for markets. Market research can hand any player in its report to the company tools.
 
@@ -21,7 +21,7 @@ What it does, the numbers, main competitors, recent news and red flags. Four fas
 In Claude Code, run:
 
 ```
-/plugin marketplace add buketmat/agentic-research
+/plugin marketplace add buketmat/agentic-market-research
 /plugin install research@research
 ```
 
