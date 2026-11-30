@@ -1,8 +1,8 @@
 {
   "name": "company-research",
   "displayName": "Company Research for Claude Code",
-  "version": "1.6.0",
-  "description": "Company research inside Claude Code. /company-research:brief gives a short, sourced report on any company in about 20 seconds. /company-research:deep-research builds a full, fact-checked dossier in about 5 minutes: competition and copy risk, funding and cap table, traction (revenue, retention, engagement, customers), market, clients and what people say, as an interactive report plus a PDF brief. No API keys needed.",
+  "version": "1.7.0",
+  "description": "Company research inside Claude Code. /company-research:brief gives a short, sourced report on any company in about 20 seconds. /company-research:deep-research builds a full, fact-checked dossier in about 5 minutes: competition and copy risk, funding and cap table, traction (revenue, retention, engagement, customers), market, clients and what people say, as an interactive report plus a PDF brief. No API keys needed. /company-research:market-research gives a sourced 101 on any market in about 5 minutes: market map, players big and small, feature comparison, pricing, trends, news, size ranges and gaps, with PDF and Word.",
   "author": {
     "name": "buketmat"
   },
