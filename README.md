@@ -2,7 +2,7 @@
 
 Three research tools in one plugin: `/research:brief` and `/research:deep-research` for companies, `/research:market-research` for markets. Market research can hand any player in its report to the company tools.
 
-**Type a company name. Get a sourced one-page brief in about 20 seconds. It is to the point, fast, visually appealing.**
+**Type a company or a market. Get a sourced, fact-checked report: a one-page company brief in about 20 seconds, a full company dossier or a market 101 in about 5 minutes.**
 
 **Who it's for:** Investors (VCs, angels, private equity) · Analysts and consultants · Corporate deal and strategy teams · Sales and marketing teams · Founders · Job seekers and recruiters · Journalists and podcasters
 
@@ -32,18 +32,24 @@ Then restart Claude Code (or run `/reload-plugins`).
 | Command | What you get | Status |
 |---|---|---|
 | `/research:brief <company>` | A short, sourced snapshot in about 20 seconds | Available |
-| `/research:deep-research <company>` | A full, sourced dossier (competition, funding and cap table, traction and more) as an interactive report plus a PDF brief, in about 5 minutes | Available |
+| `/research:deep-research <company>` | A full, sourced dossier (competition, funding and cap table, traction and more) as an interactive report plus PDF and Word, in about 5 minutes | Available |
+| `/research:market-research <market>` | A 101 to a market: market map, players big and small, feature comparison, pricing, trends, news, size ranges and gaps, with PDF and Word, in about 5 minutes | Available |
 
 ```
 /research:brief Profound
 /research:brief linear.app
+/research:deep-research Peec AI
+/research:market-research social listening
+/research:market-research AI search visibility in Europe
 ```
 
-Or just ask: *"Give me a brief on Revolut."*
+Or just ask: *"Give me a brief on Revolut."* or *"Give me a 101 on B2B payments."* A market report can hand any company in it to the brief or deep research.
 
 The report is saved in a `company-briefs/<company>-<date>/` folder inside the folder you're working in, and opens in your browser. See finished examples in [`examples/`](examples/): Revolut (late-stage private), Profound (fast-growing AI startup), Linear (startup, no red flags) and Bolt (startup with red flags).
 
 ## Deep research
+
+![Example deep research report on Peec AI: header with downloads, tabs, At a glance figures and key findings](examples/deep-research-screenshot.png)
 
 ```
 /research:deep-research Peec AI
@@ -91,7 +97,10 @@ company ──► 11 research agents in parallel ──► merge ──► verif
 
 A deep research uses many more web searches than a brief (often 80 to 100), so it uses more of your plan.
 
-## /research:market-research
+## Market research
+
+![Example market research report on social listening: header with downloads, section tabs, the market in 60 seconds and At a glance figures](examples/market-research-screenshot.png)
+
 A market landscape briefing in about 5 minutes: a 101 to a market you are new to. Ten agents research in parallel (size and growth, segments, buyers, leaders, new entrants, pricing, drivers and barriers, deals and gaps, feature comparison, news). A verifier re-checks the headline numbers while an analyst writes the 60-second intro, market map and glossary.
 
 ```
@@ -101,7 +110,7 @@ A market landscape briefing in about 5 minutes: a 101 to a market you are new to
 
 ## What's in the brief
 
-Short on purpose: tiles and one-line points, not paragraphs.
+Short on purpose: tiles and one-line points.
 
 | Part | What you get |
 |---|---|
@@ -151,7 +160,7 @@ The report uses a clean layout with soft colours: one tinted band for the key fi
 - A brief uses about 11 web searches and 4 small agents. A deep research uses many more (see above).
 - The report shows site icons from Google's public favicon service, so opening it loads those small images from Google.
 - Small private companies often have gaps, and the report shows them as "Not found".
-- Facts are gathered by AI. Check anything important at the source before you rely on it. The report is evidence, not advice.
+- Facts are gathered by AI. Check anything important at the source before you rely on it. The report gives evidence and makes no recommendations.
 
 ## License
 
