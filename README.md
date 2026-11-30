@@ -146,12 +146,3 @@ The report uses a clean layout with soft colours: one tinted band for the key fi
 ## License
 
 MIT
-
-## /company-research:market-research
-
-A market landscape briefing in about 5 minutes: a 101 to a market you are new to. Ten agents research in parallel (size and growth, segments, buyers, leaders, new entrants, pricing, drivers and barriers, deals and gaps, feature comparison, news), a verifier re-checks the headline numbers and an analyst writes the 60-second intro, market map and glossary. Output: web report, PDF and Word, every fact sourced.
-
-```
-/company-research:market-research social listening
-/company-research:market-research AI search visibility in Europe
-```
